@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greek · Language Center</title>
+<meta name="description" content="Modern Greek courses by CEFR level, A1 to C2: short lessons, quiz sprints with spaced review and timed level checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hub.css">
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <a class="crumb" href="../">← All languages</a>
+  <h1>Ελληνικά <span class="sub">Modern Greek</span></h1>
+  <p class="lead">Pick your level. Each level is a separate trainer with short lessons, 10-question sprints, spaced review of what you miss, and a timed 30-question level check. Levels follow the Common European Framework (CEFR) and the syllabus of the Centre for the Greek Language.</p>
+</div></header>
+<main class="band"><div class="wrap">
+  <div class="grid" id="levels"></div>
+  <p class="note">Not sure where to start? If you can't read Greek letters yet, start at A1. If you can order in a taverna and describe your family in the present tense, try the A2 level check first.</p>
+</div></main>
+<footer class="band"><div class="wrap">All questions are original. Not affiliated with the Centre for the Greek Language. Progress is saved in this browser only.</div></footer>
+<script>
+const LEVELS = [
+  {code: "A1", name: "Breakthrough", greek: "Στοιχειώδης γνώση", path: "a1/", key: "greek-a1-v1", lessons: 14, questions: 166,
+   about: "The alphabet, sounds, the present tense and everyday situations: greetings, numbers, food, getting around."},
+  {code: "A2", name: "Waystage", greek: "Βασική γνώση", path: "a2/", key: "greek-a2-v1", lessons: 15, questions: 167,
+   about: "Past and future tenses, pronouns, comparisons; services, travel, health, work and Greek customs."},
+  {code: "B1", name: "Threshold", greek: "Μέτρια γνώση"},
+  {code: "B2", name: "Vantage", greek: "Καλή γνώση"},
+  {code: "C1", name: "Effective proficiency", greek: "Πολύ καλή γνώση"},
+  {code: "C2", name: "Mastery", greek: "Άριστη γνώση"}
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function progress(l) {
+  try {
+    const st = JSON.parse(localStorage.getItem(l.key));
+    if (!st || !st.s) return null;
+    const seen = Object.keys(st.s).length, read = Object.keys(st.read || {}).length;
+    return {seen, read};
+  } catch (e) { return null; }
+}
+document.getElementById("levels").innerHTML = LEVELS.map(l => {
+  if (!l.path) return `<div class="card soon"><div class="code">${l.code}</div><div class="name">${esc(l.name)} · <span lang="el">${esc(l.greek)}</span></div><p>Coming soon.</p></div>`;
+  const p = progress(l);
+  const bar = p ? Math.round(100 * p.seen / l.questions) : 0;
+  return `<a class="card" href="${l.path}"><div class="code">${l.code}</div><div class="name">${esc(l.name)} · <span lang="el">${esc(l.greek)}</span></div>
+    <p>${esc(l.about)}</p>
+    <div class="meta">${l.lessons} lessons · ${l.questions} questions</div>
+    <div class="meter" title="${bar}% of questions seen"><div style="width:${bar}%"></div></div>
+    <div class="meta">${p ? `${p.seen} questions answered · ${p.read}/${l.lessons} lessons read` : "Not started"}</div></a>`;
+}).join("");
+</script>
+</body>
+</html>

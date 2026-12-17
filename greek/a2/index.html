@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greek A2 sprint trainer</title>
+<meta name="claude:search" content="Reach CEFR level A2 in Modern Greek: past and future tenses, pronouns, comparisons and everyday situations (services, travel, health, work, invitations) in short lessons, 10-question sprints with explanations, spaced review and a timed level check modelled on the A2 reading paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, clear, zero friction for a short attention span
+   IDEA a study log: every answer is a numbered record appended to your log; the yellow marker is your running total
+   PICTURE the live question card, plus a full-width log strip of numbered records (green ok, red miss) ending in a yellow running-total marker
+   COLOUR white / night #1a1a19, black ink, concrete #d8d8d4 planes, safety yellow #ffe600 only on the go-button and committed marker
+   TYPE Hanken Grotesk 800 for titles, 400/500 for text
+   LAYOUT laptop: title row, log band, card (2fr) beside topic mastery (1fr), cheat sheets below; phone: title, log, card, mastery, sheets */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f0f0ec);--mute:light-dark(#585854,#a8a8a2);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#c2c2bd,#3d3d3a);--card:light-dark(#fff,#222221);--y:#ffe600;--ok:light-dark(#1b7443,#4fc781);--bad:light-dark(#c2301a,#ff7d66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;font-weight:800}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;padding-bottom:20px}
+.top p{margin:8px 0 0;color:var(--mute);max-width:56ch}
+.stats{display:flex;gap:28px}
+.stat b{display:block;font-size:32px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:14px}
+.logband{background:var(--plane);padding-block:18px}
+.loghead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:10px}
+.strip{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.rec{flex:none;width:40px;height:52px;border-radius:3px;display:flex;flex-direction:column;justify-content:space-between;padding:5px 4px;font-size:13px;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+.rec.ok{background:var(--ok)}.rec.bad{background:var(--bad)}
+:root .rec{color:light-dark(#fff,#111)}
+.rec i{font-style:normal;font-size:16px;text-align:center}
+.rec.empty{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}
+.commit{flex:none;align-self:stretch;background:var(--y);color:#111;border-radius:3px;padding:6px 10px;font-size:13px;line-height:1.2;font-weight:600;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}
+.commit b{font-size:20px}
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.qcard{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:clamp(18px,3vw,32px);min-height:460px;display:flex;flex-direction:column}
+.qmeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:6px}
+.tbar{height:4px;background:var(--plane);border-radius:2px;margin-bottom:18px;overflow:hidden}
+.tbar div{height:100%;background:var(--ink);transition:width 1s linear}
+.qtext{font-size:clamp(20px,2.4vw,26px);line-height:1.3;font-weight:600;margin:0 0 20px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:5px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.opt kbd{flex:none;width:26px;height:26px;border-radius:4px;display:grid;place-items:center;font:600 14px "Hanken Grotesk",sans-serif;background:var(--plane)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.right kbd{background:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt.wrong kbd{background:var(--bad);color:var(--bg)}
+.opt[disabled]{cursor:default}
+.opt.sel{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--y)}
+.opt.sel kbd{background:var(--ink);color:var(--bg)}
+.opt.miss{border-style:dashed;border-color:var(--ok)}
+.qcode{margin:-6px 0 20px;padding:12px 14px;background:var(--plane);border-radius:5px;overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+.qtext.after{font-size:clamp(18px,2vw,22px)}
+.pick{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:3px;background:var(--y);color:#1a1a19;font-weight:700}
+.fb{margin-top:18px;padding:14px 16px;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--plane) 55%,var(--bg))}
+.fb.no{border-color:var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.fb p{margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:20px;align-items:center}
+.btn{min-height:48px;padding:10px 20px;font:600 16px "Hanken Grotesk",sans-serif;border-radius:5px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--y);color:#111;border-color:#111}
+.btn:hover{filter:brightness(.95)}
+.hint{color:var(--mute);font-size:14px}
+.big{font-size:clamp(56px,8vw,88px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:8px 0}
+.side h2{margin-top:4px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;padding:9px 10px;margin:0 -10px;font:inherit;color:inherit;background:none;border:0;border-radius:5px;cursor:pointer;min-height:44px}
+.mrow:hover{background:var(--plane)}
+.mrow span{font-size:15px;font-weight:500}
+.mrow em{font-style:normal;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{grid-column:1/-1;height:8px;background:var(--plane);border-radius:4px;overflow:hidden}
+.meter div{height:100%;background:var(--ink)}
+.sidebtns{display:grid;gap:8px;margin-top:18px}
+.link{background:none;border:0;padding:8px 0;font:inherit;font-size:14px;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;text-align:left}
+.sheets{border-top:1.5px solid var(--ink)}
+.sheets>.wrap>p{color:var(--mute);margin:-4px 0 20px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.sheet{background:var(--plane);border-radius:6px;padding:18px 20px}
+.sheet h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.sheet ul{margin:0;padding-left:18px;font-size:15px;line-height:1.45}
+.sheet li{margin-bottom:6px}
+code{font-size:.92em;overflow-wrap:anywhere;background:color-mix(in srgb,var(--bg) 60%,transparent);padding:0 3px;border-radius:3px}
+footer{color:var(--mute);font-size:14px}
+footer a{color:inherit}
+.focus .logband,.focus .side,.focus .sheets,.focus footer,.focus .top p,.focus .stats{display:none}
+.focus .main{grid-template-columns:minmax(0,1fr);max-width:820px}
+.focus .qcard{min-height:0}
+.row .link{margin-left:auto}
+.row .link+.link{margin-left:12px}
+.xh{font-size:18px;margin:20px 0 8px}
+.xrows{display:grid;gap:8px}
+.xrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.xrow span{font-weight:500}
+.xrow em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.xmiss{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.xmiss summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.xm{padding:10px 0;border-bottom:1px solid var(--line)}
+.xm p{margin:2px 0}
+.xq{font-weight:600}
+.xq .qtext{font-size:inherit;margin:0 0 6px}
+.xq .qcode{margin:0 0 6px;font-size:13px}
+.steps{margin:0;padding-left:20px;display:grid;gap:8px;max-width:62ch}
+.how{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.how h3{font-size:16px;margin:0 0 6px}
+.how p{margin:0 0 8px}
+.v-practice,.v-learn,.v-lesson{display:none}
+body[data-view=practice] .v-practice,body[data-view=learn] .v-learn,body[data-view=lesson] .v-lesson{display:block}
+.focus .tabs{display:none}
+.tabs{border-bottom:1.5px solid var(--ink);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.tabs .wrap{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{min-height:48px;display:inline-flex;align-items:center;padding:0 18px;color:var(--ink);text-decoration:none;font-weight:600;border-radius:5px 5px 0 0}
+.tabs a:hover{background:var(--plane)}
+.tabs a[aria-current]{background:var(--y);color:#111}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.lhead h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.lprog{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.next{background:var(--plane);border-radius:6px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.next b{font-size:22px;line-height:1.2}
+.doms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px}
+.dom h3{font-size:18px;margin:22px 0 6px}
+.lrow{display:grid;grid-template-columns:2em minmax(0,1fr) auto 1.4em;gap:10px;align-items:center;min-height:48px;padding:8px 8px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.lrow:hover{background:var(--plane)}
+.lrow .n,.lrow .mn{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.lrow .t{font-weight:500}
+.lrow .ck{color:var(--ok);font-weight:800}
+.lesson{max-width:70ch;margin:0 auto;font-size:17px;line-height:1.6}
+.lesson h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 14px;text-wrap:balance}
+.lesson h2{font-size:22px;margin:30px 0 8px}
+.lesson .scroll{margin:12px 0}
+.lesson table{border-collapse:collapse;width:100%;font-size:15px}
+.lesson th,.lesson td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+.lesson th{border-bottom:1.5px solid var(--ink)}
+.lesson pre{background:var(--plane);padding:14px 16px;border-radius:6px;overflow-x:auto;font-size:14px;line-height:1.5}
+.lesson pre code{background:none;padding:0}
+.lesson :not(pre)>code{background:var(--plane)}
+.lesson li{margin-bottom:4px}
+.lmeta{color:var(--mute);font-size:14px;margin:0}
+.lmeta a,.lsn a,.slinks a{color:inherit}
+.lsn{margin-top:8px!important}
+.slinks{font-size:14px;margin:10px 0 0}
+.lbar{position:sticky;bottom:0;background:var(--bg);border-top:1.5px solid var(--ink);padding:10px max(5vw,16px);display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dia{overflow-x:auto;margin:18px 0 8px}
+.dia svg{display:block;width:100%;min-width:520px;height:auto}
+.dia text{fill:var(--ink);font:15px "Hanken Grotesk",sans-serif}
+.dia .m{fill:var(--mute)}
+.dia .ty{fill:#111}
+.dia .b{fill:var(--plane);stroke:var(--ink);stroke-width:1.5}
+.dia .y{fill:var(--y);stroke:#111;stroke-width:1.5}
+.dia .o{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.dia .g{fill:var(--ok)}
+.dia .r{fill:var(--bad)}
+.dia .f{fill:var(--ink)}
+.dia .ln{stroke:var(--ink);stroke-width:1.5;fill:none}
+/* audio (opt-in with course.json "speech"; hidden when the device has no voice for the language) */
+.sayhint,.saybox,.saybar{display:none}
+.can-say .sayhint,.can-say .saybox{display:block}
+.can-say .saybar{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px}
+.saybar .btn{min-height:40px;padding:6px 14px;font-size:15px}
+.can-say .say{cursor:pointer;border-bottom:1.5px dotted var(--mute);border-radius:2px}
+.can-say .say:hover,.can-say .say:focus-visible{background:color-mix(in srgb,var(--y) 45%,transparent);outline:none}
+.can-say .say.on{background:var(--y);color:#111}
+.blurq .qtext .say,.blurq .qcode .say{filter:blur(6px);user-select:none}
+.saybox{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.saybox h3{font-size:16px;margin:0 0 6px}
+.saybox label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.saybox input{width:18px;height:18px;accent-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.tbar div{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div><h1>Greek A2 sprint trainer</h1>
+  <p>Learn each topic in a 3–5 minute lesson, then test it with a 10-question sprint. Questions you miss come back on a spaced schedule. Progress is saved in this browser.</p></div>
+  <div class="stats"><div class="stat"><b id="sN">0</b><span>answered</span></div><div class="stat"><b id="sA">–</b><span>accuracy</span></div><div class="stat"><b id="sM">0</b><span>due today</span></div></div>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#learn" data-v="learn">Learn</a><a href="#practice" data-v="practice">Practice</a><a href="#exam" data-v="exam">Mock exam</a></div></nav>
+<section class="logband band v-practice"><div class="wrap">
+  <div class="loghead"><span>Your study log: every answer is a record</span><span id="logNote"></span></div>
+  <div class="strip" id="strip" aria-label="Recent answers"></div>
+</div></section>
+<main class="band v-practice"><div class="wrap main">
+  <section class="qcard" id="card" aria-live="polite"></section>
+  <aside class="side">
+    <h2>Mastery by topic</h2>
+    <div id="mastery"></div>
+    <div class="sidebtns">
+      <button class="btn go" id="bSprint">New mixed sprint</button>
+      <button class="btn" id="bMiss">Review due today</button>
+      <button class="btn" id="bExam">Mock exam</button>
+      <button class="link" id="bReset">Reset all progress</button>
+    </div>
+    <div class="saybox" id="saybox">
+      <h3>🔊 Audio</h3>
+      <label><input type="checkbox" id="cListen"> Listening mode: hear each question before you can read it</label>
+      <label><input type="checkbox" id="cSlow"> Slow voice</label>
+      <p class="hint" id="sayNote">Uses your device's built-in voice. Press L to hear a question again.</p>
+    </div>
+    <div class="how">
+      <h3>How questions are picked</h3>
+      <p><b>Sprints</b> take 10 questions. Questions due for review come first, then ones you haven't seen, with a little randomness. Each question says why it was picked.</p>
+      <p><b>Spacing.</b> A right answer comes back after 1, 3, 7, 16, then 35 days. A miss or a guess comes back the same day, and misses repeat at the end of the sprint.</p>
+      <p><b>Topic drills</b> use the same rules, limited to one topic.</p>
+      <p id="howExam"><b>Mock exam</b> picks a fixed share of questions from each exam domain, at random. It ignores your history.</p>
+      <p class="hint">Progress is saved in this browser only.</p>
+    </div>
+  </aside>
+</div></main>
+<section class="band sheets v-practice"><div class="wrap">
+  <h2>One-screen cheat sheets</h2>
+  <p>Read one card when you can't face a quiz. Each card fits in about two minutes and links to the full lessons.</p>
+  <div class="grid" id="sheets"></div>
+</div></section>
+<section class="band v-learn" id="learnView"><div class="wrap" id="learnBody"><p>Loading lessons…</p></div></section>
+<section class="v-lesson" id="lessonView"><div class="band"><article class="lesson" id="lessonBody"></article></div><div class="lbar" id="lbar"></div></section>
+<footer class="band"><div class="wrap"><a href="../">← All Greek levels</a> · All questions are original. Topics follow the Centre for the Greek Language's <a href="https://www.greek-language.gr/certification/node/98.html">A2 syllabus</a>; words and verb forms are checked against the Centre's <a href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/index.html">Dictionary of Standard Modern Greek</a>. Not affiliated with the Centre.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>const COURSE={"title":"Greek A2 sprint trainer","description":"Reach CEFR level A2 in Modern Greek: past and future tenses, pronouns, comparisons and everyday situations (services, travel, health, work, invitations) in short lessons, 10-question sprints with explanations, spaced review and a timed level check modelled on the A2 reading paper.","storage_key":"greek-a2-v1","speech":{"lang":"el-GR","label":"Greek","chars":"Ͱ-Ͽἀ-῿"},"exam":{"questions":30,"minutes":30,"pass_target":70,"pass_note":"This level check covers what a quiz can test: reading, vocabulary and grammar. The official Certificate of Attainment in Greek (Centre for the Greek Language) also tests listening, writing and speaking, each worth 25 of 100 marks, and every skill must be passed. Aim for 70% here before booking the real exam.","weights_note":"30 questions in 30 minutes, the length of the official A2 reading paper. The split between grammar, situations and reading is this trainer's own, not an official weighting."},"domains":{"grammar":{"name":"Grammar","weight":40},"situations":{"name":"Everyday situations","weight":40},"reading":{"name":"Reading and linking","weight":20}},"topics":{"aorist":{"name":"Simple past (aorist)","domain":"grammar"},"imperfect":{"name":"Imperfect vs aorist","domain":"grammar"},"future":{"name":"Future and να-clauses","domain":"grammar"},"imperative":{"name":"Imperative","domain":"grammar"},"pronouns":{"name":"Object pronouns","domain":"grammar"},"genitive":{"name":"Genitive and comparison","domain":"grammar"},"routine":{"name":"Daily routine","domain":"situations"},"services":{"name":"Shops, bank and post","domain":"situations"},"travel":{"name":"Travel and transport","domain":"situations"},"health":{"name":"Doctor and pharmacy","domain":"situations"},"social":{"name":"Invitations and customs","domain":"situations"},"work":{"name":"Work and study","domain":"situations"},"connectors":{"name":"Linking words","domain":"reading"},"texts":{"name":"Emails, ads and notices","domain":"reading"}},"sheets":{"aorist":["Stem: -ζω/-νω/-ώνω → <b>σ<\/b>; -πω/-φω/-εύω → <b>ψ<\/b>; -κω/-γω/-χω → <b>ξ<\/b>; -άω/-ώ → <b>ησ<\/b>.","Endings: -α, -ες, -ε, -αμε, -ατε, -αν.","Stress on the 3rd syllable from the end; <b>έ-<\/b> only if needed: έγραψα but γράψαμε.","πήγα, ήρθα, είδα, έφαγα, ήπια, είπα, πήρα, βρήκα, έφυγα, έμεινα.","είμαι → <b>ήμουν<\/b>; έχω → <b>είχα<\/b>."],"imperfect":["Present stem + past endings: έγραφα, διάβαζα; stressed verbs: μιλ<b>ούσα<\/b>.","Habits (κάθε, συνήθως, πάντα) and background (ενώ…) → imperfect.","One finished event (χθες, μία φορά) → aorist.","πήγαινα, έτρωγα, έλεγα, άκουγα, ήθελα, ήξερα.","κάνω → έκανα for both."],"future":["θα + aorist stem + -ω, -εις, -ει… = one action: θα γράψω.","θα + present = ongoing/repeated: θα γράφω.","No infinitive: θέλω / μπορώ / πρέπει <b>να<\/b> + same form.","θα δω, πω, φάω, πιω, έρθω, βρω, πάρω, μπω, βγω, φύγω.","δεν θα…, να μην…, ας πάμε."],"imperative":["From the aorist stem: γράψε / γράψτε, διάβασε / διαβάστε.","έλα/ελάτε, πες/πείτε, δες/δείτε, πάρε/πάρτε, φάε/φάτε, πιες/πιείτε.","Polite / plural ends in <b>-τε<\/b>.","Don't! = <b>μην<\/b> + θα/να form: Μην ξεχάσεις!","Pronouns after: Πες μου, Δώσ' το."],"pronouns":["με, σε, τον, την, το, μας, σας, τους/τις/τα (direct).","μου, σου, του, της, μας, σας, τους (indirect).","Before the verb, after δεν/θα/να: Δεν τον ξέρω. Θα σου γράψω.","Indirect before direct: Μου το έδωσε.","Μου <b>αρέσει<\/b> (one thing) / Μου <b>αρέσουν<\/b> (several)."],"genitive":["-ος → του -ου; -ας → του -α; -ης → του -η.","Feminine adds -ς: της Μαρίας, της πόλης.","Neuter: του βιβλίου, του σπιτιού, του ονόματος; plural των -ων.","πιο + adj or -τερος; than = <b>από<\/b> + accusative.","καλύτερος, χειρότερος, περισσότερος; never πιο καλύτερος."],"routine":["ξυπνάω → ξύπνησα; σηκώνομαι → σηκώθηκα; κοιμάμαι → κοιμήθηκα.","κοιμάμαι, κοιμάσαι, κοιμάται, κοιμόμαστε, κοιμάστε, κοιμούνται.","πάντα, συνήθως, συχνά, μερικές φορές, σπάνια, (δεν…) ποτέ.","το πρωί, το μεσημέρι, το απόγευμα, το βράδυ, απόψε."],"services":["νούμερο = size; δοκιμάζω = try on; Μου είναι μικρό.","κατάθεση = money in; ανάληψη = money out.","δέμα parcel, γραμματόσημο stamp, <b>συστημένο<\/b> registered, επείγον urgent.","ταυτότητα = ID card; μετρητά = cash."],"travel":["κάνω κράτηση, <b>κλείνω θέση<\/b> = book a seat.","απλό = one-way; με επιστροφή = return.","αποβάθρα platform; πύλη gate; πτήση flight.","νοικιάζω αυτοκίνητο; πρατήριο καυσίμων: Γεμίστε το.","τελωνείο: Έχετε κάτι να δηλώσετε;"],"health":["Τι έχετε; Κρύωσα. Έχω πυρετό / βήχα / πονόλαιμο.","Με πονάει η πλάτη μου. Ζαλίζομαι.","συνταγή = prescription (also recipe).","κάθε οκτώ ώρες, πριν / μετά το φαγητό, με άδειο στομάχι.","Από πότε; Εδώ και τρεις μέρες."],"social":["Invite: Θέλεις να έρθεις…; Accept: Ευχαρίστως! Refuse: Δυστυχώς δεν μπορώ…","Χρόνια πολλά (birthday, name day, holidays) · Καλορίζικο (something new).","Να ζήσετε (wedding) · Συγχαρητήρια · Περαστικά.","Χριστός Ανέστη! → Αληθώς Ανέστη!","βασιλόπιτα coin = luck; κάλαντα = carols door to door."],"work":["μισθός salary, υπερωρία overtime, άδεια leave, ρεπό day off.","απεργία strike: λόγω απεργίας.","ο/η συνάδελφος; ο διευθυντής / η διευθύντρια.","εγγραφή registration, δίδακτρα fees, εξετάσεις exams, πτυχίο degree."],"connectors":["Contrast: αλλά, όμως, ενώ.","Cause: γιατί, επειδή. Result: γι' αυτό.","όταν / αν / μόλις + future meaning: no θα. Όταν έρθεις, θα…","ότι = that; ό,τι = whatever; που = who/which."],"texts":["Informal: Αγαπητέ/ή … Φιλιά. Formal: Αξιότιμε/η … Με εκτίμηση.","ΖΗΤΕΙΤΑΙ wanted · ΠΩΛΕΙΤΑΙ for sale · ΕΝΟΙΚΙΑΖΕΤΑΙ for rent.","Όνομα, <b>Επώνυμο<\/b> (surname), Ημερομηνία γέννησης, Υπογραφή.","λόγω + genitive = because of; από … έως = from … to.","Dates are day/month: 1/9 = 1 September."]},"footer_html":"<a href=\"../\">← All Greek levels<\/a> · All questions are original. Topics follow the Centre for the Greek Language's <a href=\"https://www.greek-language.gr/certification/node/98.html\">A2 syllabus<\/a>; words and verb forms are checked against the Centre's <a href=\"https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/index.html\">Dictionary of Standard Modern Greek<\/a>. Not affiliated with the Centre.","questions":[["aorist","Complete: «Χθες ___ ένα γράμμα στη γιαγιά μου.» (γράφω)",["έγραψα","γράψα","έγραφα","θα γράψω"],"One finished action yesterday → aorist. γράφω → stem γραψ-, and the two-syllable form needs έ-: έγραψα. έγραφα is the imperfect (I was writing)."],["aorist","Complete: «Πέρσι ___ στην Ιταλία.» (ταξιδεύω, εμείς)",["ταξιδέψαμε","ταξίδεψαμε","εταξιδέψαμε","ταξιδέψαμαν"],"-εύω → ψ; the stress sits on the third syllable from the end: τα-ξι-δέ-ψα-με. The word is long enough, so no έ-."],["aorist","How do you say we wrote?",["γράψαμε","έγραψαμε","γράψαμαν","έγραφαμε"],"With -αμε the word already has three syllables (γρά-ψα-με), so the έ- disappears: γράψαμε."],["aorist","Complete: «Η Μαρία ___ τον λογαριασμό.» (πληρώνω)",["πλήρωσε","πληρώσε","έπλήρωσε","πλήρωξε"],"-ώνω → σ, stress on the third syllable from the end: πλή-ρω-σε. No έ- because the word is already three syllables."],["aorist","Complete: «Χθες ___ με τη μητέρα μου στο τηλέφωνο.» (μιλάω)",["μίλησα","μίλασα","μιλήσα","μίλεσα"],"Most stressed-ending verbs take -ησ- in the aorist: μιλάω → μίλησα, with the stress moved back."],["aorist","Complete: «Δεν ___ να έρθω χθες.» (μπορώ)",["μπόρεσα","μπόρησα","μπορήσα","εμπόρεσα"],"μπορώ is one of the few verbs with -εσ-: μπόρεσα, not μπόρησα."],["aorist","Complete: «Χθες βράδυ (εγώ) ___ μια ωραία ταινία.» (βλέπω)",["είδα","έβλεψα","βλέψα","έδα"],"βλέπω has the irregular aorist είδα. The regular-looking έβλεψα doesn't exist."],["aorist","Complete: «Τι ___ χθες στο εστιατόριο;» (τρώω, εσείς)",["φάγατε","τρώσατε","έφαγατε","φάγετε"],"τρώω → έφαγα, φάγαμε, φάγατε. With -ατε the word has three syllables, so no έ-."],["aorist","Complete: «Ο Νίκος ___ στο σπίτι στις δέκα.» (έρχομαι)",["ήρθε","έρθηκε","ήρθα","έρχησε"],"έρχομαι → ήρθα, ήρθες, ήρθε. ήρθα would be I came."],["aorist","Complete: «Τι σου ___ η Ελένη;» (λέω)",["είπε","έλεξε","λέψε","έλεσε"],"λέω has the irregular aorist είπα, είπες, είπε."],["aorist","Complete: «Πού ___ αυτό το ωραίο φόρεμα;» (βρίσκω, εσύ)",["βρήκες","βρίσκες","έβρησες","βρίσκησες"],"βρίσκω → βρήκα, βρήκες, βρήκε."],["aorist","Complete: «Χθες ήμουν άρρωστος, γι' αυτό δεν ___ στη δουλειά.» (πάω)",["πήγα","πήγαινα","πάησα","έπαγα"],"One day, one finished event → aorist πήγα. πήγαινα means I used to go or I was going."],["aorist","Complete: «Στο πάρτι (εγώ) ___ πολύ κρασί.» (πίνω)",["ήπια","έπια","πίνησα","έπιασα"],"πίνω → ήπια. έπιασα is the past of πιάνω (catch), a different verb."],["aorist","Complete: «Χθες ___ άρρωστη, γι' αυτό έμεινα σπίτι.» (είμαι)",["ήμουν","είμουν","ήμαι","έμουν"],"είμαι has one past: ήμουν, ήσουν, ήταν… spelt with η."],["aorist","Which two present → past pairs are correct? (Choose two)",["παίρνω → πήρα","φεύγω → έφυγα","παίρνω → έπαιρα","φεύγω → έφευξα","βγαίνω → βγήξα"],"παίρνω → πήρα and φεύγω → έφυγα are irregular. βγαίνω → βγήκα.",2],["aorist","Which sentence is correct?",["Πέρσι είχαμε ένα μικρό σκυλί.","Πέρσι έχσαμε ένα μικρό σκυλί.","Πέρσι έχουμε ένα μικρό σκυλί.","Πέρσι έχτηκαμε ένα μικρό σκυλί."],"έχω has one past, είχα: είχαμε = we had. Πέρσι (last year) needs a past, not έχουμε."],["aorist","Complete: «Η ταινία ___ στις εννιά και τελείωσε στις έντεκα.» (αρχίζω)",["άρχισε","άρχιξε","αρχίσε","έρχισε"],"Most -ίζω verbs take σ: αρχίζω → άρχισα, άρχισε, with the stress on the third syllable from the end."],["imperfect","Complete: «Όταν ήμουν παιδί, ___ ποδόσφαιρο κάθε Σάββατο.» (παίζω)",["έπαιζα","έπαιξα","παίζω","θα παίξω"],"κάθε Σάββατο signals a past habit → imperfect έπαιζα (present stem παιζ-). έπαιξα is a single event."],["imperfect","Complete: «Ενώ ___, χτύπησε το τηλέφωνο.» (μαγειρεύω)",["μαγείρευα","μαγείρεψα","μαγειρεύω","θα μαγειρέψω"],"ενώ introduces the ongoing background action → imperfect. The interruption (χτύπησε) is aorist."],["imperfect","Complete: «Κάθε καλοκαίρι ___ στο χωριό της γιαγιάς μου.» (πάω)",["πήγαινα","πήγα","θα πήγα","πηγαίνησα"],"A repeated past action (κάθε καλοκαίρι) → imperfect πήγαινα. πήγα is a single trip."],["imperfect","Which is the imperfect of μιλάω (εγώ)?",["μιλούσα","μίλησα","μιλάγησα","μιλώσα"],"Stressed-ending verbs form the imperfect with -ούσα: μιλούσα, μπορούσα. μίλησα is the aorist."],["imperfect","Complete: «Δεν ___ ότι είσαι εδώ!» (ξέρω)",["ήξερα","ξέρισα","έξερα","ξέρησα"],"ξέρω has only an imperfect for the past: ήξερα, with η."],["imperfect","Complete: «Παλιά ___ σε ένα μικρό διαμέρισμα στο κέντρο.» (μένω, εμείς)",["μέναμε","έμεναμε","μένουμε","θα μείνουμε"],"Παλιά (in the old days) → imperfect. With -αμε the word is long enough: μέναμε, no έ-."],["imperfect","Choose the right pair: «Ενώ ___ στο πάρκο, ___ τον Γιάννη.»",["περπατούσα … είδα","περπάτησα … έβλεπα","περπατούσα … έβλεπα","περπάτησα … είδα"],"Background with ενώ → imperfect (περπατούσα); the single event inside it → aorist (είδα)."],["imperfect","Complete: «Ο παππούς μου ___ πάντα εφημερίδα το πρωί.» (διαβάζω)",["διάβαζε","διάβασε","διαβάσει","διάβαζα"],"πάντα (always) marks a habit → imperfect, third person: διάβαζε. διάβαζα is I."],["imperfect","What is the difference between «Έγραφα ένα γράμμα» and «Έγραψα ένα γράμμα»?",["I was writing (ongoing) / I wrote it (finished)","I wrote it (finished) / I was writing (ongoing)","I will write / I wrote","There is no difference in meaning"],"Present stem γραφ- → imperfect, an ongoing action; aorist stem γραψ- → a complete, finished action."],["imperfect","Complete: «Ήθελα να έρθω, αλλά ___ πολλή δουλειά.» (έχω)",["είχα","έχισα","έχα","είχσα"],"έχω has a single past form: είχα."],["imperfect","Which two sentences describe habits in the past? (Choose two)",["Κάθε πρωί έπινα καφέ στο μπαλκόνι.","Συνήθως πηγαίναμε για μπάνιο το απόγευμα.","Χθες ήπια καφέ στο μπαλκόνι.","Μία φορά πήγαμε στη Σαντορίνη.","Το 2010 αγόρασα αυτοκίνητο."],"κάθε πρωί and συνήθως with the imperfect (έπινα, πηγαίναμε) describe habits. The others are single events in the aorist.",2],["imperfect","«Τι ___ όταν σε πήρα τηλέφωνο;» (κάνω, εσύ) Which form fits?",["έκανες","έκανα","κάνεις","θα κάνεις"],"κάνω has the same form, έκανα, for the imperfect and the aorist. Here: What were you doing? → έκανες (εσύ)."],["future","Complete: «Αύριο ___ το γράμμα.» (γράφω, εγώ, one time)",["θα γράψω","θα έγραψα","θα γράφτω","θα γράψα"],"One complete future action: θα + aorist stem + present endings. No έ- in the future."],["future","Complete: «Πεινάω πολύ! Θέλω ___ κάτι τώρα.» (τρώω)",["να φάω","να έφαγα","φάω","να τρώσω"],"Greek has no infinitive: θέλω να + the dependent form. τρώω → θα/να φάω."],["future","Complete: «Μπορείς ___ αύριο στις πέντε;» (έρχομαι)",["να έρθεις","να ήρθες","να έρχεις","έρθεις"],"μπορώ is followed by να + the dependent form: έρχομαι → να έρθω, να έρθεις."],["future","Complete: «Θα σε ___ το Σάββατο.» (βλέπω)",["δω","βλέψω","είδω","βλέπσω"],"βλέπω → είδα (past) → θα δω (future): θα σε δω = I'll see you."],["future","«Τι θα ___; – Ένα χυμό πορτοκάλι.» (πίνω, εσύ)",["πιεις","πίνσεις","ήπιες","πιες"],"πίνω → θα πιω, θα πιεις. πιες (without ε) is the imperative: drink!"],["future","Complete: «Πρέπει ___ νωρίς αύριο.» (φεύγω)",["να φύγω","να έφυγα","να φεύξω","φύγω"],"πρέπει να + dependent form: φεύγω → έφυγα → να φύγω."],["future","Complete: «Από τη Δευτέρα ___ στο γυμναστήριο κάθε πρωί.» (πάω)",["θα πηγαίνω","θα πήγα","θα πήγαινα","πήγα"],"A repeated future action (κάθε πρωί) → θα + present: θα πηγαίνω. θα πήγαινα means I would go."],["future","How do you say I won't come tomorrow?",["Δεν θα έρθω αύριο.","Θα δεν έρθω αύριο.","Μην θα έρθω αύριο.","Θα μην έρθω αύριο."],"The negative goes before θα: δεν θα. μην is used after να and for don't!"],["future","Let's go for a coffee! «Ας ___ για καφέ!»",["πάμε","πάνε","πήγαμε","πάτε"],"ας + first person plural = let's: ας πάμε. πάνε is they go."],["future","Complete: «Θα σου ___ την αλήθεια.» (λέω, εγώ)",["πω","λέξω","είπω","πεις"],"λέω → είπα → θα πω, θα πεις, θα πει. πεις is the εσύ form."],["future","Complete: «Δεν μπορώ ___ τα κλειδιά μου!» (βρίσκω)",["να βρω","να βρήκα","να βρέξω","βρω"],"βρίσκω → βρήκα → να βρω. βρέξω belongs to βρέχω (rain, wet)."],["future","Which two sentences are correct? (Choose two)",["Θέλω να μάθω ελληνικά.","Θα πάρω ταξί.","Θέλω μάθω ελληνικά.","Θα πήρα ταξί.","Θέλω να έμαθα ελληνικά."],"θέλω needs να; after θα and να comes the dependent form (μάθω, πάρω), never the past (πήρα, έμαθα).",2],["imperative","A doctor speaks politely to a patient: «___ αυτό το χάπι μετά το φαγητό.» (παίρνω)",["Πάρτε","Πάρε","Πήρατε","Πάρετε"],"The polite/plural imperative of παίρνω is πάρτε. πάρε is for one person you know well."],["imperative","To a friend: Come here!",["Έλα εδώ!","Ελάτε εδώ!","Έρχου εδώ!","Έρθε εδώ!"],"έρχομαι has the irregular imperative έλα (one person) / ελάτε (several or polite)."],["imperative","To a friend: Don't forget!",["Μην ξεχάσεις!","Μην ξέχασε!","Δεν ξεχάσεις!","Όχι ξέχασε!"],"There is no negative imperative: μην + the θα/να form (ξεχάσεις)."],["imperative","To a friend: Tell me!",["Πες μου!","Μου πες!","Λέξε μου!","Πείτε μου!"],"λέω → πες (εσύ) / πείτε (polite). With an imperative the pronoun comes after: πες μου."],["imperative","A sign on a door: «Παρακαλούμε ___ την πόρτα.» (κλείνω)",["κλείστε","κλείσε","κλείνστε","έκλεισε"],"Public signs use the polite plural: κλείστε (from the aorist stem κλεισ-)."],["imperative","A recipe for one reader: «___ τις ντομάτες και ___ τες σε κομμάτια.» (πλένω, κόβω)",["Πλύνε … κόψε","Πλύνσε … κόψε","Πλύνε … κόβσε","Έπλυνε … έκοψε"],"Imperatives from the aorist stems: πλένω → έπλυνα → πλύνε; κόβω → έκοψα → κόψε."],["imperative","To one person: Wait a moment!",["Περίμενε λίγο!","Περίμενσε λίγο!","Περιμένει λίγο!","Περίμεινε λίγο!"],"περιμένω forms its imperative from the present stem: περίμενε / περιμένετε. περιμένει is he waits."],["imperative","What is the polite form of «Δες!» (look!)?",["Δείτε!","Δέστε!","Δεις!","Βλέψτε!"],"βλέπω → δες / δείτε. δέστε means tie up (from δένω)."],["imperative","To a friend at dinner: Give me the salt, please.",["Δώσε μου το αλάτι, σε παρακαλώ.","Μου δώσε το αλάτι, σε παρακαλώ.","Δώσε το αλάτι μου, σε παρακαλώ.","Δώσεις μου το αλάτι, σε παρακαλώ."],"δίνω → έδωσα → δώσε; the pronoun follows the imperative: δώσε μου."],["imperative","A sign in a park: «Μην πατάτε το γρασίδι.» What does it mean?",["Do not walk on the grass.","Please walk on the grass.","Water the grass.","The grass is wet."],"μην + verb = don't. πατάω = step on."],["imperative","Which two imperatives are correct? (Choose two)",["φάε (τρώω)","βγες (βγαίνω)","τρώξε (τρώω)","βγάξε (βγαίνω)","μπήκε (μπαίνω)"],"τρώω → φάε / φάτε; βγαίνω → βγες / βγείτε. μπήκε is a past form (he went in), not an imperative.",2],["imperative","Giving directions to a stranger: «___ δεξιά στο φανάρι.» (στρίβω)",["Στρίψτε","Στρίψε","Στρίβστε","Έστριψε"],"To a stranger use the polite plural: στρίβω → έστριψα → στρίψτε. Στρίψε is informal."],["pronouns","«Ξέρεις τον Νίκο; – Ναι, ___ ξέρω.»",["τον","το","του","την"],"The object τον Νίκο is replaced by τον, placed before the verb."],["pronouns","«Είδες τη Μαρία; – Όχι, δεν ___ είδα.»",["την","της","τον","τα"],"Direct object, feminine → την. It keeps its -ν before a vowel (είδα), like the article. της would mean to her."],["pronouns","«Πού είναι τα κλειδιά; – Δεν ___ βρίσκω.»",["τα","τις","τους","το"],"τα κλειδιά is neuter plural → τα."],["pronouns","Complete: «Θα ___ τηλεφωνήσω αύριο.» (to you, a friend)",["σου","σε","εσύ","σένα"],"τηλεφωνώ takes an indirect object: θα σου τηλεφωνήσω, I'll phone you."],["pronouns","Complete: «___ αρέσουν πολύ τα ελληνικά τραγούδια.» (I like)",["Μου","Με","Εγώ","Σου"],"The one who likes is in the indirect form: μου αρέσουν. Σου would mean you like."],["pronouns","Complete: «Μου ___ ο καφές.»",["αρέσει","αρέσουν","αρέσω","αρέσεις"],"The verb agrees with the thing liked: ο καφές (one thing) → αρέσει."],["pronouns","How do you say He gave it to me?",["Μου το έδωσε.","Το μου έδωσε.","Έδωσε μου το.","Μου έδωσε το."],"Both pronouns go before the verb, indirect first: μου το έδωσε."],["pronouns","«Αγόρασες ψωμί; – Ναι, ___ αγόρασα.»",["το","τον","την","του"],"το ψωμί is neuter → το αγόρασα."],["pronouns","Complete: «Η Ελένη έχει γενέθλια. Θα ___ κάνω ένα δώρο.»",["της","την","του","τη"],"To her = indirect object, feminine: της. την would be her as a direct object."],["pronouns","Help me! (to a friend)",["Βοήθησέ με!","Με βοήθησε!","Βοήθησε εγώ!","Βοήθησέ εμένα με!"],"With an imperative the pronoun follows: βοήθησέ με. Με βοήθησε (before the verb) means he helped me."],["pronouns","Which two sentences put the short pronoun in the right place? (Choose two)",["Δεν τον είδα χθες.","Θα σας περιμένω στις οκτώ.","Δεν είδα τον χθες.","Θα περιμένω σας στις οκτώ.","Τον δεν είδα χθες."],"Short pronouns go after δεν/θα and right before the verb: δεν τον είδα, θα σας περιμένω.",2],["pronouns","A receptionist asks: «Σας αρέσει το δωμάτιο;» Who is being asked?",["you (polite or plural)","us","them","her"],"σας = to you, plural or polite; μας would be us, τους them, της her."],["genitive","Complete: «Αυτό είναι το αυτοκίνητο ___ Νίκου.»",["του","της","τον","το"],"ο Νίκος → genitive του Νίκου: Nikos's car."],["genitive","Complete: «Η μητέρα ___ Μαρίας είναι γιατρός.»",["της","του","τη","η"],"Feminine genitive: της + noun + -ς: της Μαρίας."],["genitive","Complete: «Η στάση ___ λεωφορείου είναι εδώ.»",["του","της","το","των"],"το λεωφορείο → του λεωφορείου: the stop of the bus."],["genitive","How do you say the centre of the city?",["το κέντρο της πόλης","το κέντρο της πόλη","το κέντρο του πόλης","το κέντρο τη πόλης"],"η πόλη → της πόλης: feminine nouns just add -ς."],["genitive","How do you say the children's toys (several children)?",["τα παιχνίδια των παιδιών","τα παιχνίδια των παιδιά","τα παιχνίδια τα παιδιών","τα παιχνίδια των παιδιές"],"Genitive plural is των + -ων for every gender: των παιδιών."],["genitive","What is the genitive of ο πατέρας?",["του πατέρα","του πατέρου","του πατέρας","της πατέρας"],"Masculine nouns in -ας drop the -ς: του πατέρα. -ου is for nouns in -ος."],["genitive","What is the genitive of το σπίτι?",["του σπιτιού","του σπίτι","του σπίτου","της σπιτιού"],"Neuter nouns in -ι take -ιού: του σπιτιού, του παιδιού."],["genitive","Complete: «Η Αθήνα είναι ___ από τη Θεσσαλονίκη.»",["μεγαλύτερη","πιο μεγαλύτερη","μεγαλύτερος","πολύ μεγάλη"],"Comparative -τερος, agreeing with η Αθήνα: μεγαλύτερη. πιο + -τερος would be a double comparative."],["genitive","Complete: «Αυτό το κρασί είναι ___ από το άλλο.» (καλός)",["καλύτερο","πιο καλύτερο","καλότερο","καλύτερος"],"καλός has the irregular comparative καλύτερος; το κρασί is neuter → καλύτερο."],["genitive","Complete: «Ο Πέτρος είναι ψηλότερος ___ αδελφό του.»",["από τον","από ο","παρά ο","του"],"than = από + accusative: από τον αδελφό του."],["genitive","Complete: «Ο Όλυμπος είναι το ___ βουνό της Ελλάδας.»",["πιο ψηλό","πιο ψηλότερο","ψηλό από","ψηλότερο από"],"The highest = το πιο ψηλό (or το ψηλότερο), followed by the genitive της Ελλάδας."],["genitive","Which two phrases are correct? (Choose two)",["το όνομα του δρόμου","η πόρτα του σπιτιού","το όνομα του δρόμος","η πόρτα της σπιτιού","το χρώμα του αυτοκίνητο"],"ο δρόμος → του δρόμου; το σπίτι → του σπιτιού. The noun after του must be in the genitive too.",2],["genitive","Complete: «Ο καιρός σήμερα είναι ___ από χθες.» (κακός)",["χειρότερος","πιο χειρότερος","κακότερος","χειρότερη"],"κακός → χειρότερος (irregular); ο καιρός is masculine."],["routine","Complete: «Συνήθως ___ στις επτά.» (I wake up)",["ξυπνάω","ξύπνησα","κοιμάμαι","σηκώθηκα"],"συνήθως + present for habits: ξυπνάω. ξύπνησα is I woke up (once)."],["routine","Complete: «Τι ώρα ___ χθες βράδυ;» (κοιμάμαι, εσύ)",["κοιμήθηκες","κοιμάσαι","κοιμίσες","κοιμήσες"],"κοιμάμαι → aorist κοιμήθηκα, κοιμήθηκες. κοιμάσαι is the present."],["routine","«Πόσο συχνά πας στο γυμναστήριο;» Which answer fits?",["Δύο φορές την εβδομάδα.","Στις έξι το απόγευμα.","Με το λεωφορείο.","Εδώ και δύο ώρες."],"Πόσο συχνά; asks how often: δύο φορές την εβδομάδα = twice a week."],["routine","I never drink coffee in the evening: «Δεν πίνω ___ καφέ το βράδυ.»",["ποτέ","πότε","πάντα","σπάνια"],"Never = δεν … ποτέ. πότε (stress on the first syllable) asks when."],["routine","Complete: «Η Ελένη ___ στις οκτώ και φεύγει για τη δουλειά.» (σηκώνομαι)",["σηκώνεται","σηκώνομαι","σηκώνει","σηκώνεσαι"],"-ομαι verbs: σηκώνομαι, σηκώνεσαι, σηκώνεται. σηκώνει means she lifts (something)."],["routine","How do you say in the evening?",["το βράδυ","το πρωί","το μεσημέρι","το απόγευμα"],"το πρωί morning, το μεσημέρι midday, το απόγευμα afternoon, το βράδυ evening."],["routine","«Θυμάσαι τον Γιώργο; – Όχι, δεν τον ___.»",["θυμάμαι","θυμάσαι","θυμήθηκε","θυμάται"],"θυμάμαι, θυμάσαι, θυμάται: the answer is about me → θυμάμαι."],["routine","Complete: «Χθες το πρωί ___ γρήγορα και έφυγα.» (ντύνομαι, εγώ)",["ντύθηκα","ντύνομαι","ντύσηκα","ντύθηκε"],"-ομαι verbs have an aorist in -θηκα: ντύνομαι → ντύθηκα. ντύθηκε is he/she."],["routine","«Τι κάνεις στον ελεύθερο χρόνο σου;» Which is the best answer?",["Μου αρέσει να διαβάζω και να κολυμπάω.","Δουλεύω από τις εννιά ως τις πέντε.","Είμαι ελεύθερος, όχι παντρεμένος.","Ξυπνάω στις επτά κάθε μέρα."],"ελεύθερος χρόνος = free time. Είμαι ελεύθερος means I'm single, a different question."],["routine","Dimitra writes: ```Κάθε πρωί ξυπνάω στις 6:30. Πίνω έναν καφέ και φεύγω στις 7:15. Το μεσημέρι τρώω στη δουλειά και γυρίζω σπίτι στις 5.``` When does she leave home?",["at 7:15","at 6:30","at 5:00","at midday"],"φεύγω στις 7:15 = I leave at 7:15. 6:30 is when she wakes up; 5:00 is when she gets home."],["routine","Which two words say how often? (Choose two)",["συχνά","σπάνια","απόψε","χθες","αύριο"],"συχνά (often) and σπάνια (rarely) are frequency words. απόψε, χθες, αύριο say when.",2],["services","In a clothes shop: «Τι νούμερο φοράτε;» What are you asked?",["your size","your phone number","your budget","your favourite colour"],"νούμερο in a shop is the size of clothes or shoes."],["services","The trousers (το παντελόνι) are too small for you. You say:",["Μου είναι μικρό.","Είμαι μικρό.","Μου είναι μεγάλο.","Το έχω μικρό."],"The garment is the subject and you are μου: μου είναι μικρό (neuter, like παντελόνι)."],["services","You'd like to try a jacket on. You ask:",["Μπορώ να το δοκιμάσω;","Μπορώ να το πληρώσω;","Μπορώ να το στείλω;","Μπορώ να το αλλάξω;"],"δοκιμάζω = try (on). πληρώνω = pay, στέλνω = send, αλλάζω = change, exchange."],["services","At the bank, you want to take money out of your account:",["Θέλω να κάνω μια ανάληψη.","Θέλω να κάνω μια κατάθεση.","Θέλω να κάνω μια κράτηση.","Θέλω να κάνω μια αίτηση."],"ανάληψη = withdrawal (money out); κατάθεση = deposit (money in)."],["services","At the post office, what is το δέμα?",["the parcel","the stamp","the letter","the envelope"],"το δέμα = parcel. Stamp is το γραμματόσημο, letter το γράμμα."],["services","You want proof that your letter was delivered. You send it…",["συστημένο","επείγον","απλό","με γραμματόσημο"],"συστημένο = registered, signed for on delivery. επείγον = urgent, express."],["services","Which document do you show to open a bank account?",["την ταυτότητα","τη συνταγή","το εισιτήριο","το ενοίκιο"],"η ταυτότητα is the ID card (or a passport). συνταγή is a prescription."],["services","A shop window: ```ΕΚΠΤΩΣΕΙΣ ως 50%\nσε όλα τα παπούτσια!\nΜόνο αυτή την εβδομάδα.``` Which is true?",["Shoes are up to half price this week.","All shoes cost €50 this week.","There's a 50% discount next week.","Only some clothes are discounted."],"ως 50% = up to 50%; σε όλα τα παπούτσια = on all shoes; αυτή την εβδομάδα = this week."],["services","Complete: «Μπορώ να πληρώσω ___ κάρτα;»",["με","από","σε","για"],"Paying by card or cash: με κάρτα, με μετρητά."],["services","The assistant asks «Θα το πάρετε;» You decide to buy it. You answer:",["Ναι, θα το πάρω.","Ναι, θα το πάρετε.","Ναι, το πήρατε.","Ναι, πάρτε το."],"Θα το πάρω = I'll take it. Change the person: the question was to you (πάρετε), the answer is about you (πάρω)."],["services","Which two things do you do at the post office? (Choose two)",["στέλνω ένα δέμα","αγοράζω γραμματόσημα","παίρνω συνταγή","κλείνω θέση στο πλοίο","δοκιμάζω ένα παντελόνι"],"At the ταχυδρομείο you send parcels and buy stamps.",2],["travel","At the ticket office: «Απλό ή με επιστροφή;» What does the clerk ask?",["one-way or return ticket","window or aisle seat","cash or card","first or second class"],"απλό = one-way; με επιστροφή = return."],["travel","You want to book a seat on the ferry. You say:",["Θέλω να κλείσω μια θέση στο πλοίο.","Θέλω να ανοίξω μια θέση στο πλοίο.","Θέλω να στείλω μια θέση στο πλοίο.","Θέλω να χάσω μια θέση στο πλοίο."],"κλείνω θέση = book a seat (literally close a seat)."],["travel","What does «Πόση ώρα κάνει το ταξίδι;» ask?",["how long the trip takes","what time the trip starts","how much the trip costs","how far the trip is"],"Πόση ώρα; asks how much time, how long. What time? is Τι ώρα;"],["travel","At the petrol station you say «Γεμίστε το, παρακαλώ.» You want:",["a full tank","a car wash","the tyres checked","a receipt"],"γεμίζω = fill: fill it up."],["travel","A customs officer asks «Έχετε κάτι να δηλώσετε;» What does it mean?",["Do you have anything to declare?","Do you have your passport?","Do you have a reservation?","Do you have any luggage?"],"δηλώνω = declare. This is the τελωνείο (customs) question."],["travel","Complete: «Θέλω να ___ ένα αυτοκίνητο για τρεις μέρες.» (νοικιάζω)",["νοικιάσω","νοίκιασα","νοικιάσει","ενοίκιο"],"θέλω να + dependent form: νοικιάζω → να νοικιάσω. το ενοίκιο is the rent you pay."],["travel","An email to a hotel: ```Αξιότιμε κύριε,\nθα ήθελα να κάνω μια κράτηση για ένα δίκλινο δωμάτιο από 12 έως 15 Ιουλίου. Έχει το δωμάτιο θέα στη θάλασσα;\nΜε εκτίμηση,\nΆννα Ρόσι``` How many nights does Anna want?",["3","4","2","12"],"From 12 to 15 July is three nights (12, 13, 14). She also asks about a sea view."],["travel","Complete: «Το τρένο για τη Λάρισα φεύγει από την ___ 3.»",["αποβάθρα","πύλη","στάση","έξοδο"],"Trains leave from a platform, η αποβάθρα. Planes leave from a gate, η πύλη."],["travel","Airport board: ```ΠΤΗΣΗ 512   ΡΩΜΗ   ΠΥΛΗ 14   ΚΑΘΥΣΤΕΡΗΣΗ 40΄``` Which is true?",["The flight to Rome leaves from gate 14, 40 minutes late.","The flight from Rome lands at gate 14 in 40 minutes.","The flight to Rome is cancelled.","Boarding is at gate 40, 14 minutes late."],"ΠΥΛΗ = gate; ΚΑΘΥΣΤΕΡΗΣΗ 40΄ = a 40-minute delay."],["travel","Which two do you show at the airport before your flight? (Choose two)",["το διαβατήριο","την κάρτα επιβίβασης","τη συνταγή","το ενοίκιο","τα δίδακτρα"],"Passport (διαβατήριο) and boarding pass (κάρτα επιβίβασης).",2],["health","The doctor asks «Τι έχετε;». What does it mean here?",["What's wrong with you?","What do you have in your bag?","What would you like?","What do you do?"],"At the doctor's, Τι έχετε; asks what your problem is."],["health","What does «Κρύωσα» mean?",["I caught a cold.","I feel hot.","I washed.","I'm hungry."],"κρυώνω = I'm cold; its aorist κρύωσα = I caught a cold."],["health","How do you say I have a sore throat?",["Έχω πονόλαιμο.","Έχω πονοκέφαλο.","Έχω πονόδοντο.","Έχω πυρετό."],"πονόλαιμος = sore throat (λαιμός = throat); πονοκέφαλος headache, πονόδοντος toothache."],["health","Since when? – For three days.",["Από πότε; – Εδώ και τρεις μέρες.","Πόσο συχνά; – Τρεις φορές.","Πότε; – Σε τρεις μέρες.","Πόση ώρα; – Τρεις ώρες."],"Από πότε; asks since when. Εδώ και τρεις μέρες = for three days (until now). Σε τρεις μέρες = in three days' time."],["health","The doctor gives you η συνταγή. What is it?",["a prescription","a diagnosis","a bill","a sick note"],"η συνταγή is a prescription (and also a recipe)."],["health","A medicine label: ```Ένα χάπι κάθε οκτώ ώρες, με άδειο στομάχι.``` How do you take it?",["one pill every 8 hours, on an empty stomach","eight pills a day, after meals","one pill at 8 o'clock, with food","one pill every 8 days, before breakfast"],"κάθε οκτώ ώρες = every eight hours; με άδειο στομάχι = on an empty stomach."],["health","The doctor says: «Πρέπει να ___ στο κρεβάτι δύο μέρες.» (μένω, εσείς)",["μείνετε","μείνατε","έμεινα","μένατε"],"πρέπει να + dependent form: μένω → έμεινα → να μείνετε. μείνατε and μένατε are past forms."],["health","At the pharmacy you ask «Χρειάζεται συνταγή;» What do you ask?",["Do I need a prescription?","Is there a recipe?","Is it expensive?","Is the pharmacy open?"],"Χρειάζεται = is it needed; συνταγή here = prescription."],["health","Complete: «Με πονάει ___ μου.» (my back)",["η πλάτη","το πλάτη","ο πλάτης","η πλάτης"],"η πλάτη (back) is feminine and is the subject of πονάει."],["health","It's Sunday night and you need medicine. You look for…",["ένα εφημερεύον φαρμακείο","ένα κλειστό φαρμακείο","έναν φαρμακοποιό στο σπίτι","μια συνταγή φαρμακείου"],"The εφημερεύον φαρμακείο is the pharmacy on duty outside normal hours."],["health","Which two sentences would you say to a doctor? (Choose two)",["Ζαλίζομαι από χθες.","Έχω βήχα εδώ και μια εβδομάδα.","Θα ήθελα ένα δίκλινο.","Γεμίστε το, παρακαλώ.","Τα δίδακτρα είναι ακριβά."],"ζαλίζομαι (I feel dizzy) and βήχας (cough) are symptoms; the others belong at a hotel, a petrol station and a university.",2],["social","A friend has just bought a new flat. You say:",["Καλορίζικο!","Χρόνια πολλά!","Περαστικά!","Να ζήσετε!"],"Καλορίζικο is the wish for something new: a home, a car, a job."],["social","At a wedding, what do you wish the couple?",["Να ζήσετε!","Καλορίζικο!","Καλό ταξίδι!","Περαστικά!"],"Να ζήσετε! (may you live long and happily) is the wedding wish."],["social","Your friend has passed the driving test. You say:",["Συγχαρητήρια!","Περαστικά!","Καλή όρεξη!","Καλό μήνα!"],"Συγχαρητήρια = congratulations."],["social","At midnight on Easter, someone says «Χριστός Ανέστη!». You answer:",["Αληθώς Ανέστη!","Καλορίζικο!","Να ζήσετε!","Περαστικά!"],"The fixed Easter reply to Χριστός Ανέστη is Αληθώς Ανέστη."],["social","How do you decline an invitation politely?",["Δυστυχώς δεν μπορώ, έχω άλλο πρόγραμμα.","Όχι. Δεν θέλω να έρθω.","Ευχαρίστως, τι ώρα;","Ναι, θα έρθω σίγουρα."],"Δυστυχώς (unfortunately) + a reason is the polite refusal. Ευχαρίστως accepts."],["social","What does «Ευχαρίστως!» mean as an answer to an invitation?",["Gladly!","Unfortunately not!","Thank you very much!","Congratulations!"],"ευχαρίστως = gladly, with pleasure. It shares a root with ευχαριστώ but accepts the invitation."],["social","Whoever finds the coin in the βασιλόπιτα…",["will be lucky all year","pays for the next meal","must sing the κάλαντα","bakes next year's cake"],"The βασιλόπιτα is cut at New Year; the coin brings luck to whoever finds it."],["social","What are the κάλαντα?",["carols children sing from house to house","a New Year cake with a coin","red eggs cracked at Easter","presents given on name days"],"Κάλαντα are carols sung door to door on the eves of Christmas, New Year and Epiphany."],["social","It's Giorgos's name day on Saturday. What do you say when you call him?",["Χρόνια πολλά!","Καλορίζικο!","Καλό ταξίδι!","Περαστικά!"],"Name days, like birthdays and holidays, call for Χρόνια πολλά."],["social","An invitation: ```Αγαπητή Σοφία,\nτο Σάββατο 14 Μαΐου κάνω πάρτι για τα γενέθλιά μου, στις 9 το βράδυ, στο σπίτι μου. Θα χαρώ πολύ να έρθεις!\nΚώστας``` What is the party for?",["Kostas's birthday","Sofia's birthday","Kostas's name day","a wedding"],"Kostas writes: για τα γενέθλιά μου = for my birthday."],["social","A new colleague asks «Μιλάμε στον ενικό;» What do they suggest?",["Using εσύ instead of εσείς","Speaking more slowly","Speaking English instead","Meeting one to one"],"ο ενικός is the singular: they suggest switching to the informal εσύ."],["social","On which two occasions do you say «Χρόνια πολλά!»? (Choose two)",["a birthday","a name day","a new car","an illness","a trip"],"Χρόνια πολλά is for birthdays, name days and holidays. A new car gets Καλορίζικο, an illness Περαστικά.",2],["work","What is ο μισθός?",["the salary","the manager","the shift","the strike"],"ο μισθός = salary; manager is ο διευθυντής, strike η απεργία."],["work","«Αύριο έχω ρεπό.» What does it mean?",["Tomorrow is my day off.","Tomorrow I work overtime.","Tomorrow I have a meeting.","Tomorrow I start a new job."],"το ρεπό = a day off in a work schedule."],["work","A notice: ```ΑΝΑΚΟΙΝΩΣΗ\nΛόγω απεργίας, το μετρό δεν θα λειτουργήσει την Πέμπτη 10 Μαρτίου.``` What does it say?",["There's no metro on Thursday because of a strike.","The metro is free on Thursday.","The metro runs only until 10 on Thursday.","The strike ends on Thursday 10 March."],"λόγω απεργίας = because of a strike; δεν θα λειτουργήσει = will not run."],["work","«Η Άννα είναι συνάδελφός μου.» Who is Anna?",["my colleague","my boss","my customer","my neighbour"],"ο/η συνάδελφος = colleague, one form for both genders."],["work","Complete: «Πήρα δύο εβδομάδες ___ τον Αύγουστο.»",["άδεια","απεργία","υπερωρία","μισθό"],"παίρνω άδεια = take leave (time off)."],["work","«Δουλεύω με βάρδιες.» What does it mean?",["I work in shifts.","I work from home.","I work part-time.","I work overtime."],"η βάρδια = shift."],["work","Who is η διευθύντρια?",["the (female) manager","the address","the secretary","the timetable"],"διευθυντής / διευθύντρια = manager, director. The address is η διεύθυνση."],["work","A university notice: «Οι εγγραφές λήγουν στις 30 Σεπτεμβρίου.» What does it mean?",["Registration closes on 30 September.","Exams start on 30 September.","Classes begin on 30 September.","Fees are reduced until 30 September."],"οι εγγραφές = registration; λήγω = expire, end."],["work","Complete: «Έκανα ___ για μια θέση εργασίας στο ξενοδοχείο.»",["αίτηση","απεργία","άδεια","κράτηση"],"κάνω αίτηση = apply (for a job). κράτηση is a booking."],["work","«Είμαι άνεργος.» What does it mean?",["I'm unemployed.","I'm self-employed.","I'm an employee.","I'm retired."],"άνεργος = without work. An employee is υπάλληλος; self-employed is ελεύθερος επαγγελματίας."],["work","Which two words are about school or university? (Choose two)",["τα δίδακτρα","οι εξετάσεις","η υπερωρία","το ρεπό","η απεργία"],"δίδακτρα (tuition fees) and εξετάσεις (exams) belong to study; the others to work.",2],["connectors","Complete: «Το διαμέρισμα είναι μικρό ___ πολύ φωτεινό.»",["αλλά","γιατί","αν","όταν"],"Small versus bright is a contrast → αλλά (but)."],["connectors","Complete: «Δεν ήρθα στο πάρτι ___ ήμουν άρρωστος.»",["γιατί","αλλά","γι' αυτό","αν"],"The second part gives the reason → γιατί (because)."],["connectors","Complete: «Ήμουν άρρωστος, ___ δεν ήρθα στο πάρτι.»",["γι' αυτό","γιατί","επειδή","ενώ"],"Cause first, result second → γι' αυτό (that's why, so)."],["connectors","Complete: «___ έρθεις, θα φάμε μαζί.»",["Όταν","Ενώ","Αλλά","Γι' αυτό"],"όταν (when) + dependent form without θα, then the main clause with θα."],["connectors","Which sentence is correct standard Greek?",["Αν βρέξει, δεν θα πάμε.","Αν θα βρέξει, δεν θα πάμε.","Αν βρέχσει, δεν θα πάμε.","Αν έβρεξε, δεν θα πάμε."],"After αν with a future meaning, use the dependent form without θα: αν βρέξει."],["connectors","Complete: «Εγώ μαγείρευα ___ ο Νίκος έβλεπε τηλεόραση.»",["ενώ","γι' αυτό","αν","μόλις"],"Two actions going on at the same time, in contrast → ενώ (while)."],["connectors","Complete: «___ φτάσω στο ξενοδοχείο, θα σου στείλω μήνυμα.»",["Μόλις","Ενώ","Επειδή","Αλλά"],"μόλις + dependent form = as soon as."],["connectors","What does «Ο Γιάννης μόλις έφυγε.» mean?",["Giannis has just left.","Giannis will leave soon.","Giannis left a long time ago.","Giannis is about to leave."],"μόλις + past = just."],["connectors","Complete: «Νομίζω ___ έχεις δίκιο.»",["ότι","ό,τι","γιατί","όταν"],"ότι (without a comma) = that, after verbs like νομίζω, λέω, ξέρω."],["connectors","Complete: «Κάνε ___ θέλεις.» (Do whatever you want.)",["ό,τι","ότι","πως","που"],"ό,τι (with a comma) = whatever. ότι means that."],["connectors","Complete: «Ο φίλος ___ μένει στη Ρόδο είναι γιατρός.»",["που","πού","ότι","αν"],"που (no accent) = who, which. πού with an accent asks where?"],["connectors","Which two words introduce a reason? (Choose two)",["γιατί","επειδή","αλλά","όμως","όταν"],"γιατί and επειδή mean because. αλλά and όμως mark contrast; όταν is time.",2],["texts","You email a hotel you don't know. How do you close the message?",["Με εκτίμηση,","Φιλιά,","Τα λέμε!","Πολλά φιλιά,"],"Με εκτίμηση is the formal closing. Φιλιά and Τα λέμε are for friends."],["texts","How do you open a formal letter to Mr Papadopoulos?",["Αξιότιμε κύριε Παπαδόπουλε,","Γεια σου Παπαδόπουλε!","Αγαπητή κυρία Παπαδοπούλου,","Φιλιά, κύριε Παπαδόπουλε,"],"Αξιότιμε κύριε + surname in the vocative is the formal opening. Αγαπητή κυρία would address a woman."],["texts","On a form, what goes next to Επώνυμο?",["your surname","your first name","your nickname","your signature"],"Επώνυμο = surname; Όνομα = first name; Υπογραφή = signature."],["texts","An ad: ```ΖΗΤΕΙΤΑΙ\nσερβιτόρος/σερβιτόρα για καφετέρια στο κέντρο.\nΑπογευματινή βάρδια.``` What is it?",["A café is looking for a waiter or waitress.","A waiter is looking for work in a café.","A café in the centre is for sale.","The café is closed in the afternoon."],"ΖΗΤΕΙΤΑΙ = (someone) is wanted. Απογευματινή βάρδια = afternoon shift."],["texts","An ad: ```ΕΝΟΙΚΙΑΖΕΤΑΙ\nδιαμέρισμα 70 τ.μ., 3ος όροφος, επιπλωμένο.\nΕνοίκιο: 550 €. Ελεύθερο από 1/9.``` Which is true?",["It comes with furniture.","It's on the 7th floor.","It's for sale for €550.","It's free from 9 January."],"επιπλωμένο = furnished. 3ος όροφος = 3rd floor; ΕΝΟΙΚΙΑΖΕΤΑΙ = for rent; 1/9 is 1 September (day/month)."],["texts","A notice: ```Το κατάστημα θα παραμείνει κλειστό από 10 έως 20 Αυγούστου λόγω διακοπών.``` What does it say?",["The shop is closed from 10 to 20 August for holidays.","The shop closes at 10 and reopens at 20.","The shop is open only from 10 to 20 August.","There's a holiday sale from 10 to 20 August."],"θα παραμείνει κλειστό = will stay closed; λόγω διακοπών = because of holidays."],["texts","What does «λόγω καιρού» mean?",["because of the weather","in spite of the weather","after the weather","depending on the weather"],"λόγω + genitive = because of."],["texts","An email: ```Αγαπητή Μαρία,\nευχαριστώ πολύ για το δώρο! Το βιβλίο είναι υπέροχο. Θα σε πάρω τηλέφωνο την Κυριακή.\nΦιλιά, Ελένη``` Why does Eleni write?",["to thank Maria for a present","to invite Maria on Sunday","to recommend a book to Maria","to apologise to Maria"],"ευχαριστώ πολύ για το δώρο = thank you for the present. She'll phone on Sunday; it's not an invitation."],["texts","In a flat ad you read «επιπλωμένο». You know έπιπλα = furniture. It probably means…",["furnished","unfurnished","renovated","spacious"],"επιπλωμένο comes from έπιπλα: with furniture."],["texts","On a form, what is the Υπογραφή?",["your signature","the date","your address","your nationality"],"Υπογραφή = signature; Διεύθυνση = address; Υπηκοότητα = nationality."],["texts","Which two are features of a formal letter? (Choose two)",["Αξιότιμε κύριε …","Με εκτίμηση","Φιλιά","Τα λέμε!","Γεια σου!"],"Αξιότιμε … opens and Με εκτίμηση closes a formal letter; the rest are informal.",2]]};</script>
+<script>
+{
+const C=COURSE;
+/* domains: {id:{name,weight}}; topics: {id:{name,domain,optional?}}; questions: [topic, question, options (correct first), explanation, k?] */
+const D={},T={},TD={};for(const k in C.domains)D[k]=[C.domains[k].name,+C.domains[k].weight||0];
+for(const k in C.topics){T[k]=C.topics[k].name;TD[k]=C.topics[k].domain}
+const OPT=new Set(Object.keys(C.topics).filter(k=>C.topics[k].optional));
+const EX=C.exam||null,EXAM_N=EX?EX.questions:0,MAXW=Math.max(1,...Object.values(D).map(d=>d[1]));
+const QUOTA=(()=>{const q={};if(!EX)return q;const w=k=>D[k][1]||1,tot=Object.keys(D).reduce((a,k)=>a+w(k),0);let left=EXAM_N;const rem=[];
+  for(const k in D){const x=EXAM_N*w(k)/tot;q[k]=Math.floor(x);left-=q[k];rem.push([k,x-q[k]])}
+  rem.sort((a,b)=>b[1]-a[1]);for(let i=0;i<left;i++)q[rem[i%rem.length][0]]++;return q})();
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* first option is the correct one; options are shuffled when shown */
+const RAW=C.questions;
+const Q=RAW.map(([t,q,o,e,k])=>({t,q,o,e,k:k||1,id:hash(q)}));
+const SHEETS=C.sheets||{};
+const KEY=C.storage_key;
+const MAXO=Math.max(...RAW.map(r=>r[2].length)),HASMULTI=RAW.some(r=>(r[4]||1)>1);
+const optNames=[...OPT].map(t=>T[t]).join(" and ");
+let st={s:{},n:0,log:[],b:{},read:{}};
+const today=()=>{const d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)};
+const GAP=[0,1,3,7,16,35];
+const migrate=()=>{st.b=st.b||{};st.read=st.read||{};const t=today();for(const id in st.s)if(!st.b[id])st.b[id]=st.s[id][2]?[1,t+1]:[0,t]};
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.s)st=v}catch(e){}migrate()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const order=q=>shuffle(q.o.map((_,i)=>i));
+const qhtml=s=>s.split("```").map((p,i)=>i%2?`<pre class="qcode">${esc(p)}</pre>`:p.trim()?`<p class="qtext${i?" after":""}">${esc(p.trim())}</p>`:"").join("");
+const answerText=q=>q.o.slice(0,q.k).map(esc).join(" + ");
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const srs=(id,ok)=>{const t=today(),b=st.b[id]||[0,t];if(ok){b[0]=Math.min(b[0]+1,GAP.length-1);b[1]=t+GAP[b[0]]}else{b[0]=0;b[1]=t}st.b[id]=b};
+const due=()=>{const t=today();return Q.filter(q=>st.b[q.id]&&st.b[q.id][1]<=t)};
+const focus=on=>document.body.classList.toggle("focus",on);
+/* Audio: course.json "speech": {"lang": "el-GR", "label": "Greek", "chars": "Ͱ-Ͽ"}.
+   Runs of text in that script become tap-to-hear spans; reads them with the device's own voice (Web Speech API). */
+const SP=(()=>{const c=C.speech;if(!c||typeof speechSynthesis==="undefined"||typeof SpeechSynthesisUtterance==="undefined")return null;
+  const ch=c.chars||"\\u0370-\\u03FF\\u1F00-\\u1FFF",one=new RegExp("["+ch+"]");
+  const runs=()=>new RegExp("["+ch+"](?:["+ch+" \\t\\u00a0_,.·;:!?'’΄«»()\\-–/0-9]*["+ch+"])?[;?!.]?","g");
+  let voice=null;const norm=v=>(v.lang||"").toLowerCase().replace("_","-");
+  const pickV=()=>{const vs=speechSynthesis.getVoices()||[],p=c.lang.toLowerCase(),b=p.split("-")[0];
+    voice=vs.find(v=>norm(v)===p&&v.localService)||vs.find(v=>norm(v)===p)||vs.find(v=>norm(v).split("-")[0]===b)||null;
+    document.body.classList.toggle("can-say",!!voice)};
+  pickV();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",pickV);else speechSynthesis.onvoiceschanged=pickV;
+  const clean=t=>t.replace(/_+/g," … ").replace(/\s+/g," ").trim();
+  const say=(t,el)=>{if(!voice||!t)return;speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(clean(t));u.voice=voice;u.lang=voice.lang;u.rate=st.slow?.65:.9;
+    for(const x of document.querySelectorAll(".say.on"))x.classList.remove("on");
+    if(el){el.classList.add("on");u.onend=u.onerror=()=>el.classList.remove("on")}
+    speechSynthesis.speak(u)};
+  const pick=t=>String(t).match(runs())||[];
+  const wrap=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("svg,.say,script,style,button")?NodeFilter.FILTER_REJECT:one.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+    const ns=[];while(w.nextNode())ns.push(w.currentNode);
+    for(const n of ns){const t=n.nodeValue,f=document.createDocumentFragment();let i=0;
+      for(const m of t.matchAll(runs())){if(m.index>i)f.append(t.slice(i,m.index));const s=document.createElement("span");
+        s.className="say";s.tabIndex=0;s.setAttribute("role","button");s.title="Listen";s.textContent=m[0];f.append(s);i=m.index+m[0].length}
+      if(i<t.length)f.append(t.slice(i));n.replaceWith(f)}};
+  return{say,pick,wrap,ok:()=>!!voice,label:c.label||"foreign-language"}})();
+const sayQ=()=>{if(!SP||!S||S.over||S.i>=S.qs.length)return;const r=SP.pick(S.qs[S.i].q);if(r.length)SP.say(r.join(". "))};
+const sayA=()=>{if(!SP||!S||S.i>=S.qs.length)return;const q=S.qs[S.i],r=q.o.slice(0,q.k).flatMap(SP.pick);if(r.length)SP.say(r.join(". "))};
+const clock=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
+let S=null,timer=null,L=[],LERR=false;const MD={};
+function pick(n,topic,dueOnly){
+  const t=today(),pool=dueOnly?due():Q.filter(q=>!topic||q.t===topic);
+  return pool.map(q=>{const b=st.b[q.id];const w=!b?3:b[1]<=t?6+(t-b[1])*.5:-Math.min(4,b[1]-t);return[q,w+Math.random()*3]}).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]);
+}
+function why(q){const b=st.b[q.id],t=today();return !b?"New":b[1]<=t?"Due for review":"Practice again"
+}
+function begin(o){
+  S=Object.assign({i:0,ch:null,sel:[],ok:0,done:0,again:new Set(),wrongT:{},res:[],t0:Date.now(),unf:false,guess:false},o);
+  S.ord=order(S.qs[0]);S.n0=S.qs.length;clearInterval(timer);timer=setInterval(tick,1000);window.scrollTo(0,0);renderQ();
+}
+function start(topic,dueOnly,soft){
+  const qs=pick(10,topic,dueOnly);
+  if(!qs.length){S=null;renderEmpty();return}
+  begin({qs:shuffle(qs),dur:300,label:dueOnly?"Due today":topic?T[topic]+" drill":"Mixed sprint",soft:!!soft});
+}
+function examIntro(){
+  clearInterval(timer);S=null;focus(false);window.scrollTo(0,0);
+  $("card").innerHTML=`<div class="qmeta"><span>Mock exam</span><span>${EXAM_N} questions · ${EX.minutes} min</span></div>
+  <p class="qtext">How the ${EXAM_N} questions are picked</p>
+  <p>Like the real exam, the mock exam draws a fixed number of questions from each exam domain, in proportion to its weight. Within a domain, questions are random, so new and old questions are equally likely.${OPT.size?` ${esc(optNames)} questions are left out, because the current exam outline doesn't list them.`:""} You get no feedback until the end.</p>
+  <div class="xrows">${Object.keys(D).map(k=>`<div class="xrow"><span>${esc(D[k][0])}</span><em>${QUOTA[k]} questions · ${D[k][1]}%</em><div class="meter"><div style="width:${D[k][1]*100/MAXW}%"></div></div></div>`).join("")}</div>
+  ${EX.weights_note?`<p class="hint">${esc(EX.weights_note)}</p>`:""}
+  <div class="row"><button class="btn go" id="bGo">Start the mock exam</button><button class="btn" id="bHome">Back</button></div>`;
+  $("bGo").focus();
+}
+function startExam(){
+  const qs=[];for(const k in D){const pool=Q.filter(q=>TD[q.t]===k&&!OPT.has(q.t));qs.push(...shuffle(pool.slice()).slice(0,QUOTA[k]))}
+  begin({qs:shuffle(qs),dur:EX.minutes*60,exam:true,label:"Mock exam"});
+}
+function tick(){
+  if(!S||S.over)return;const left=Math.max(0,S.dur-Math.floor((Date.now()-S.t0)/1000));
+  if(S.exam&&!left){finish();return}
+  const b=$("tb"),l=$("tl");if(b)b.style.width=(left/S.dur*100)+"%";
+  if(l)l.textContent=left?clock(left)+" left":"Time's up. Finish this one, then take a break";
+}
+function renderQ(){
+  focus(!S.unf&&!S.soft);
+  const q=S.qs[S.i],a=S.ch!==null,multi=q.k>1,right=S.ord.map((oi,k)=>oi<q.k?k:-1).filter(k=>k>=0),ok=a&&same(S.ch,right)&&!S.guess;
+  const opts=S.ord.map((oi,k)=>{let c="opt";if(a&&right.includes(k))c+=S.ch.includes(k)?" right":" right miss";else if(a&&S.ch.includes(k))c+=" wrong";else if(!a&&S.sel.includes(k))c+=" sel";
+    return`<button class="${c}" data-k="${k}"${a?" disabled":""}${multi&&!a?` aria-pressed="${S.sel.includes(k)}"`:""}><kbd>${k+1}</kbd><span>${esc(q.o[oi])}</span></button>`}).join("");
+  const lk=a&&!ok&&!S.exam?lessonFor(q):null;
+  const back=S.i<S.n0?"It comes back at the end.":"It stays in today's review.";
+  const msg=S.guess?"Marked as a guess. "+back:ok?"Correct.":(multi?"Not quite: you need both correct options. ":"Not quite. ")+back;
+  const links=`${S.unf||S.soft?"":`<button class="link" id="bUnf">Show everything (Esc)</button>`}${S.exam?`<button class="link" id="bFin">Finish exam now</button>`:""}`;
+  const chk=multi&&!a?`<button class="btn go" id="bCheck"${S.sel.length===q.k?"":" disabled"}>${S.exam?"Confirm":"Check answer"}</button><span class="hint">Pick ${q.k}, then ${S.exam?"confirm":"check"} (Enter)</span>`:"";
+  $("card").innerHTML=`<div class="qmeta"><span>${esc(S.label)}${S.exam?"":" · "+esc(T[q.t])+" · "+why(q)}${multi?`<span class="pick">Choose ${q.k}</span>`:""}</span><span>${S.i+1} of ${S.qs.length}${S.i>=S.n0?" · second try":""}</span></div>
+  <div class="tbar"><div id="tb"></div></div>
+  ${qhtml(q.q)}${sayBar(q,a)}<div class="opts">${opts}</div>
+  ${a?`<div class="fb${ok?"":" no"}"><b>${msg}</b><p>${esc(q.e)}</p>${lk?`<p class="lsn"><a href="#learn-${esc(lk.id)}">Read the lesson: ${esc(lk.title)}</a></p>`:""}</div>`:""}
+  <div class="row">${a?`<button class="btn go" id="bNext">${S.i+1<S.qs.length?"Next question":"See my score"}</button>${ok?`<button class="btn" id="bGuess">I guessed</button>`:""}<span class="hint">Enter for next</span>`:`${chk}<span class="hint" id="tl"></span>${S.exam?`<span class="hint">No feedback until the end.</span>`:""}`}${links}</div>`;
+  tick();
+  if(SP){const listen=st.listen&&SP.ok()&&!a&&SP.pick(q.q).length&&S.reveal!==S.i;
+    $("card").classList.toggle("blurq",!!listen);SP.wrap($("card"));
+    if(listen&&S.said!==S.i){S.said=S.i;sayQ()}}
+  if(a)$("bNext").focus();
+}
+function sayBar(q,a){
+  if(!SP)return"";const hasQ=SP.pick(q.q).length,hasA=a&&q.o.slice(0,q.k).some(o=>SP.pick(o).length);
+  if(!hasQ&&!hasA)return"";
+  const blur=st.listen&&!a&&hasQ&&S.reveal!==S.i;
+  return`<div class="saybar">${hasQ?`<button class="btn" id="bSay">🔊 Listen</button>`:""}${blur?`<button class="btn" id="bShow">Show text</button>`:""}${hasA?`<button class="btn" id="bSayA">🔊 Hear the answer</button>`:""}</div>`;
+}
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function record(q,ok){
+  const r=st.s[q.id]||[0,0,0];r[ok?0:1]++;r[2]=ok?1:0;st.s[q.id]=r;srs(q.id,ok);
+  st.n++;st.log.push([q.id,ok?1:0]);if(st.log.length>120)st.log=st.log.slice(-120);
+  save();renderSide();
+}
+function answer(k){
+  if(!S||S.over||S.ch!==null||S.i>=S.qs.length)return;
+  const q=S.qs[S.i];if(k>=q.o.length)return;
+  if(q.k>1){const j=S.sel.indexOf(k);if(j>=0)S.sel.splice(j,1);else if(S.sel.length<q.k)S.sel.push(k);S.soft=false;return renderQ()}
+  commit([k]);
+}
+function check(){if(S&&!S.over&&S.ch===null&&S.i<S.qs.length&&S.sel.length===S.qs[S.i].k)commit(S.sel.slice())}
+function commit(ch){
+  const q=S.qs[S.i],ok=ch.length===q.k&&ch.every(k=>S.ord[k]<q.k);S.done++;if(ok)S.ok++;S.soft=false;
+  if(S.exam){S.res.push({q,ok});record(q,ok);S.i++;S.sel=[];if(S.i>=S.qs.length)finish();else{S.ord=order(S.qs[S.i]);renderQ()}return}
+  S.ch=ch;
+  if(!ok){S.wrongT[q.t]=(S.wrongT[q.t]||0)+1;if(!S.again.has(q.id)){S.again.add(q.id);S.qs.push(q)}}
+  record(q,ok);renderQ();
+}
+function guess(){
+  if(!S||S.ch===null||S.guess)return;
+  const q=S.qs[S.i],r=st.s[q.id];S.guess=true;S.ok--;S.wrongT[q.t]=(S.wrongT[q.t]||0)+1;
+  r[0]--;r[1]++;r[2]=0;st.log[st.log.length-1][1]=0;srs(q.id,false);
+  if(S.i<S.n0&&!S.again.has(q.id)){S.again.add(q.id);S.qs.push(q)}
+  save();renderSide();renderQ();
+}
+function next(){
+  if(!S||S.over||S.ch===null)return;
+  S.i++;S.ch=null;S.sel=[];S.guess=false;
+  if(S.i>=S.qs.length)finish();else{S.ord=order(S.qs[S.i]);renderQ()}
+}
+function weakest(){
+  let best=null,bp=2;for(const t in T){const m=mastery(t);if(m.seen&&m.p<bp){bp=m.p;best=t}}
+  if(!best)for(const t in T)if(!mastery(t).seen)return t;return best;
+}
+function finish(){
+  clearInterval(timer);focus(false);S.over=true;
+  const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000));
+  if(S.exam)return renderExam(mins);
+  const pct=Math.round(S.ok/S.done*100),w=weakest();
+  const wt=Object.entries(S.wrongT).sort((a,b)=>b[1]-a[1]).map(([t,c])=>esc(T[t])+" ("+c+")").join(", ");
+  $("card").innerHTML=`<div class="qmeta"><span>${esc(S.label)} done in about ${mins} min</span></div>
+  <div class="big">${S.ok}/${S.done}</div>
+  <p class="qtext">${pct>=80?"Strong sprint. Keep this up across every topic and you're in good shape.":pct>=60?"Close. One more sprint on your weak spot will pay off.":"Good, this shows you where the gaps are. The cheat sheet below helps before the next round."}</p>
+  ${wt?`<p>Missed this round: ${wt}.</p>`:"<p>No misses this round.</p>"}
+  <div class="row"><button class="btn go" id="bAgain">Another sprint</button>${w?`<button class="btn" id="bWeak">Drill ${esc(T[w])}</button>`:""}<span class="hint">Or take a 5-minute break. Your progress is saved.</span></div>`;
+  S.end=w;$("bAgain").focus();
+}
+function renderExam(mins){
+  const n=S.qs.length,pct=Math.round(S.ok/n*100),skipped=n-S.res.length,by={};
+  for(const q of S.qs){by[q.t]=by[q.t]||[0,0];by[q.t][1]++}
+  for(const x of S.res)if(x.ok)by[x.q.t][0]++;
+  const rows=Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]),dom={};
+  for(const q of S.qs){const k=TD[q.t];dom[k]=dom[k]||[0,0];dom[k][1]++}
+  for(const x of S.res)if(x.ok)dom[TD[x.q.t]][0]++;
+  const miss=S.res.filter(x=>!x.ok);
+  S.end=rows.length?rows[0][0]:null;
+  $("card").innerHTML=`<div class="qmeta"><span>Mock exam finished in ${mins} min</span><span>${n} questions</span></div>
+  <div class="big">${pct}%</div>
+  <p class="qtext">${S.ok} of ${n} correct${skipped?`, ${skipped} not answered`:""}. ${pct>=EX.pass_target?`That's a comfortable margin. ${esc(EX.pass_note||"")} Aim to stay at ${EX.pass_target}% or more here.`:`${esc(EX.pass_note||"")} Aim for ${EX.pass_target}% or more here before you book.`}</p>
+  <h3 class="xh">By exam domain</h3>
+  <div class="xrows">${Object.keys(D).filter(k=>dom[k]).map(k=>{const[r,c]=dom[k];return`<div class="xrow"><span>${esc(D[k][0])}</span><em>${r}/${c} · ${Math.round(r/c*100)}%</em><div class="meter"><div style="width:${Math.round(r/c*100)}%"></div></div></div>`}).join("")}</div>
+  <h3 class="xh">By topic, weakest first</h3>
+  <div class="xrows">${rows.map(([t,[r,c]])=>`<div class="xrow"><span>${esc(T[t])}</span><em>${r}/${c}</em><div class="meter"><div style="width:${Math.round(r/c*100)}%"></div></div></div>`).join("")}</div>
+  ${miss.length?`<details class="xmiss"><summary>Review the ${miss.length} you missed</summary>${miss.map(x=>`<div class="xm"><div class="xq">${qhtml(x.q.q)}</div><p><b>Answer${x.q.k>1?"s":""}:</b> ${answerText(x.q)}</p>${(lx=>lx?`<p class="lsn"><a href="#learn-${esc(lx.id)}">Lesson: ${esc(lx.title)}</a></p>`:"")(lessonFor(x.q))}<p class="hint">${esc(x.q.e)}</p></div>`).join("")}</details>`:""}
+  <div class="row">${S.end?`<button class="btn go" id="bWeak">Drill ${esc(T[S.end])}</button>`:""}<button class="btn" id="bAgain">Mixed sprint</button></div>`;
+}
+function home(){
+  clearInterval(timer);S=null;focus(false);
+  const d=due().length,fresh=!st.n,nx=L.find(l=>!st.read[l.id]);
+  const rd=nx?`<a class="btn${fresh?" go":""}" href="#learn-${esc(nx.id)}">Read lesson ${L.indexOf(nx)+1}: ${esc(nx.title)}</a>`:"";
+  $("card").innerHTML=`<div class="qmeta"><span>${fresh?"Welcome":"Welcome back"}</span><span>Nothing is timed until you start</span></div>
+  <p class="qtext">${fresh?"New here? Start with a short lesson, then test yourself.":d?`You have ${d} question${d>1?"s":""} due for review today.`:"Nothing is due today. A fresh sprint keeps you moving."}</p>
+  <ul class="steps">
+    <li><b>Learn:</b> ${L.length} lessons of 3–5 minutes, in the Learn tab. Each ends with a quiz on the same topic.</li>
+    <li><b>Sprint:</b> 10 questions, about 5 minutes. After each answer you see why it's right or wrong, with a link to the lesson if you missed it.</li>
+    <li><b>Focus mode:</b> once you answer the first question, only the question is shown. Press Esc to see everything again.</li>
+    ${HASMULTI?`<li><b>Choose two:</b> some questions have two right answers. Pick both, then check.</li>`:""}
+    <li><b>Keys:</b> 1–${MAXO} to answer, Enter to check or go to the next question.</li>
+  </ul>
+  <div class="row">${fresh?rd+`<button class="btn" id="bAgain">Start a 10-question sprint</button>`:(d?`<button class="btn go" id="bDue">Review ${d} due today</button><button class="btn" id="bAgain">Start a mixed sprint</button>`:`<button class="btn go" id="bAgain">Start a 10-question sprint</button>`)+rd}${EX?`<button class="btn" id="bEx">Mock exam</button>`:""}</div>`;
+}
+function renderEmpty(){
+  focus(false);
+  $("card").innerHTML=`<p class="qtext">Nothing is due today. Nice work.</p><p>Questions you get right come back after 1, 3, 7, 16 and 35 days. Misses and guesses come back the same day.</p><div class="row"><button class="btn go" id="bAgain">Start a mixed sprint</button></div>`;
+}
+function mastery(t){
+  let r=0,w=0,seen=0;const qs=Q.filter(q=>q.t===t);
+  for(const q of qs){const x=st.s[q.id];if(x){seen++;r+=x[0];w+=x[1]}}
+  return{seen,total:qs.length,p:r+w?r/(r+w):0};
+}
+function renderSide(){
+  $("mastery").innerHTML=Object.keys(T).map(t=>{const m=mastery(t);
+    return`<button class="mrow" data-t="${t}"><span>${esc(T[t])}</span><em>${m.seen?Math.round(m.p*100)+"% · ":""}${m.seen}/${m.total} seen</em><div class="meter"><div style="width:${m.seen?Math.round(m.p*100*m.seen/m.total):0}%"></div></div></button>`}).join("");
+  const all=Object.values(st.s);let r=0,w=0;for(const x of all){r+=x[0];w+=x[1]}
+  $("sN").textContent=st.n;$("sA").textContent=r+w?Math.round(r/(r+w)*100)+"%":"–";
+  const d=due().length;$("sM").textContent=d;$("bMiss").textContent=d?`Review due today (${d})`:"Review due today";
+  const L=st.log.slice(-60),base=st.n-L.length;
+  let h=L.map(([id,ok],i)=>`<div class="rec ${ok?"ok":"bad"}" title="Answer ${base+i}: ${ok?"correct":"missed"}"><span>${base+i}</span><i>${ok?"✓":"✗"}</i></div>`).join("");
+  if(!L.length)h=[0,1,2,3,4,5].map(i=>`<div class="rec empty"><span>${i}</span><i></i></div>`).join("");
+  $("strip").innerHTML=h+`<div class="commit"><span>answered</span><b>${st.n}</b></div>`;
+  $("strip").scrollLeft=$("strip").scrollWidth;
+  $("logNote").textContent=st.n?`${L.filter(x=>x[1]).length} of the last ${L.length} correct`:"No answers yet. Your first answer becomes record 0";
+}
+const unfocus=()=>{if(S&&!S.over){S.unf=true;focus(false);renderQ()}};
+function renderSheets(){
+  $("sheets").innerHTML=Object.keys(T).map(t=>{const ls=L.filter(l=>l.topic===t);if(!(SHEETS[t]||[]).length&&!ls.length)return"";
+    return`<div class="sheet"><h3>${esc(T[t])}</h3><ul>${(SHEETS[t]||[]).map(f=>`<li>${f}</li>`).join("")}</ul>${ls.length?`<p class="slinks">Lessons: ${ls.map(l=>`<a href="#learn-${esc(l.id)}">${esc(l.title)}</a>`).join(", ")}</p>`:""}</div>`}).join("");
+  if(SP)SP.wrap($("sheets"));
+}
+function lessonFor(q){
+  const c=L.filter(l=>l.topic===q.t);if(!c.length)return null;
+  const s=(q.q+" "+q.o[0]+" "+q.e).toLowerCase();let best=c[0],bs=0;
+  for(const l of c){const n=(l.keys||[]).filter(k=>s.includes(k)).length;if(n>bs){bs=n;best=l}}
+  return best;
+}
+const learnError=()=>`<p>The lessons couldn't load. If you opened index.html straight from disk, start a local web server in the folder (<code>python3 -m http.server</code>) and open <code>http://localhost:8000</code>.</p>`;
+function view(v){
+  document.body.dataset.view=v;if(v!=="practice")focus(false);
+  const h=location.hash.slice(1),cur=h==="exam"?"exam":h==="practice"?"practice":"learn";
+  for(const a of document.querySelectorAll(".tabs a")){if(a.dataset.v===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
+}
+function renderLearn(){
+  const b=$("learnBody");
+  if(!L.length){b.innerHTML=LERR?learnError():"<p>Loading lessons…</p>";return}
+  const done=L.filter(l=>st.read[l.id]).length,nx=L.find(l=>!st.read[l.id]);
+  b.innerHTML=`<div class="lhead"><h2>Learn the theory first</h2><p class="lprog">${done} of ${L.length} lessons read. Each lesson takes 3 to 5 minutes and ends with a 10-question quiz on the same topic.</p></div>
+  ${nx?`<div class="next"><div><span class="hint">Next up · lesson ${L.indexOf(nx)+1} of ${L.length}</span><br><b>${esc(nx.title)}</b><br><span class="hint">${esc(D[nx.domain][0])} · ${nx.minutes} min</span></div><a class="btn go" href="#learn-${esc(nx.id)}">Read it</a></div>`
+  :`<div class="next"><div><b>You've read every lesson.</b><br><span class="hint">${EX?"Try the mock exam to see where you stand.":"Keep practising: missed questions come back on schedule."}</span></div><a class="btn go" href="#${EX?"exam":"practice"}">${EX?"Mock exam":"Practice"}</a></div>`}
+  <div class="doms">${Object.keys(D).map(k=>`<div class="dom"><h3>${esc(D[k][0])}${EX&&D[k][1]?` <span class="hint">· ${D[k][1]}% of the exam</span>`:""}</h3>${L.map((l,i)=>l.domain!==k?"":`<a class="lrow" href="#learn-${esc(l.id)}"><span class="n">${i+1}</span><span class="t">${esc(l.title)}${l.optional?` <span class="hint">· optional</span>`:""}</span><span class="mn">${l.minutes} min</span><span class="ck" aria-label="${st.read[l.id]?"read":"not read"}">${st.read[l.id]?"✓":""}</span></a>`).join("")}</div>`).join("")}</div>`;
+}
+function renderLbar(l,i){
+  const n=L[i+1],r=st.read[l.id];$("lbar").dataset.id=l.id;
+  $("lbar").innerHTML=`<button class="btn" id="bRead">${r?"✓ Read":"Mark as read"}</button><button class="btn go" id="bQuiz">Quiz me: 10 ${esc(T[l.topic])} questions</button>${n?`<a class="btn" href="#learn-${esc(n.id)}">Next lesson</a>`:`<a class="btn" href="#learn">All lessons</a>`}`;
+}
+async function showLesson(id){
+  view("lesson");
+  if(!L.length&&!LERR){$("lessonBody").innerHTML=`<p class="lmeta">Loading…</p>`;$("lbar").innerHTML="";return}
+  const i=L.findIndex(l=>l.id===id);
+  if(i<0){$("lessonBody").innerHTML=L.length?`<p>Lesson not found. <a href="#learn">All lessons</a></p>`:learnError();$("lbar").innerHTML="";return}
+  const l=L[i];
+  if(!MD[id]){$("lessonBody").innerHTML=`<p class="lmeta">Loading…</p>`;$("lbar").innerHTML="";
+    try{const r=await fetch("lessons/"+l.file);if(!r.ok)throw new Error(r.status);MD[id]=await r.text()}
+    catch(e){$("lessonBody").innerHTML="<p>This lesson couldn't load. Check your connection and reload the page.</p>";return}}
+  if(location.hash.slice(1)!=="learn-"+id)return;
+  let h=window.marked?window.marked.parse(MD[id]):`<pre>${esc(MD[id])}</pre>`;
+  h=h.replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,"</table></div>");
+  $("lessonBody").innerHTML=`<p class="lmeta"><a href="#learn">All lessons</a> · Lesson ${i+1} of ${L.length} · ${esc(D[l.domain][0])} · ${l.minutes} min${l.optional?" · Optional: not in the current exam outline":""}</p>`+h;
+  if(SP){$("lessonBody").querySelector(".lmeta").insertAdjacentHTML("afterend",`<p class="lmeta sayhint">🔊 Tap any ${esc(SP.label)} word or phrase to hear it.</p>`);SP.wrap($("lessonBody"))}
+  renderLbar(l,i);window.scrollTo(0,0);
+}
+function route(){
+  const h=location.hash.slice(1);
+  if(h.startsWith("learn-"))return showLesson(h.slice(6));
+  if(h==="practice"){view("practice");if(!S||S.over)home();return}
+  if(h==="exam"&&EX){view("practice");if(!(S&&S.exam&&!S.over))examIntro();return}
+  view("learn");renderLearn();
+}
+const go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
+async function loadLessons(){
+  try{const r=await fetch("lessons/index.json");if(!r.ok)throw new Error(r.status);L=await r.json()}catch(e){LERR=true;L=[]}
+  renderSheets();
+}
+$("lbar").addEventListener("click",e=>{
+  const id=$("lbar").dataset.id,i=L.findIndex(l=>l.id===id);if(i<0)return;
+  if(e.target.closest("#bRead")){if(st.read[id])delete st.read[id];else st.read[id]=today();save();renderLbar(L[i],i);return}
+  if(e.target.closest("#bQuiz")){st.read[id]=st.read[id]||today();save();view("practice");if(location.hash!=="#practice")location.hash="practice";start(L[i].topic)}
+});
+renderSheets();
+$("card").addEventListener("click",e=>{
+  const o=e.target.closest(".opt");if(o)return answer(+o.dataset.k);
+  if(e.target.closest("#bSay"))return sayQ();
+  if(e.target.closest("#bSayA"))return sayA();
+  if(e.target.closest("#bShow")){S.reveal=S.i;return renderQ()}
+  if(e.target.closest("#bNext"))return next();
+  if(e.target.closest("#bCheck"))return check();
+  if(e.target.closest("#bGuess"))return guess();
+  if(e.target.closest("#bUnf"))return unfocus();
+  if(e.target.closest("#bFin"))return finish();
+  if(e.target.closest("#bGo"))return startExam();
+  if(e.target.closest("#bHome"))return go("practice");
+  if(e.target.closest("#bDue"))return start(null,true);
+  if(e.target.closest("#bEx"))return go("exam");
+  if(e.target.closest("#bAgain"))return start();
+  if(e.target.closest("#bWeak"))return start(S&&S.end);
+});
+if(SP){
+  document.addEventListener("click",e=>{const s=e.target.closest(".say");if(s&&SP.ok()){e.preventDefault();SP.say(s.textContent,s)}});
+  document.addEventListener("keydown",e=>{const s=e.target;if((e.key==="Enter"||e.key===" ")&&s.classList&&s.classList.contains("say")){e.preventDefault();e.stopPropagation();SP.say(s.textContent,s)}},true);
+  $("cListen").addEventListener("change",e=>{st.listen=e.target.checked;save();if(S&&!S.over)renderQ()});
+  $("cSlow").addEventListener("change",e=>{st.slow=e.target.checked;save()});
+}else $("saybox").remove();
+$("mastery").addEventListener("click",e=>{const b=e.target.closest(".mrow");if(b)start(b.dataset.t)});
+$("bSprint").addEventListener("click",()=>start());
+$("bMiss").addEventListener("click",()=>start(null,true));
+$("bExam").addEventListener("click",()=>go("exam"));
+let armed=false;
+$("bReset").addEventListener("click",()=>{
+  if(!armed){armed=true;$("bReset").textContent="Click again to erase all progress";setTimeout(()=>{armed=false;$("bReset").textContent="Reset all progress"},4000);return}
+  armed=false;st={s:{},n:0,log:[],b:{},read:{}};save();$("bReset").textContent="Reset all progress";renderSide();home();
+});
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(document.body.dataset.view!=="practice")return;
+  if(e.key==="Escape")return unfocus();
+  if((e.key==="l"||e.key==="L")&&SP&&SP.ok()&&S&&!S.over&&S.i<S.qs.length){e.preventDefault();return sayQ()}
+  const n="123456789".slice(0,MAXO).indexOf(e.key);if(n>=0&&S&&!S.over&&S.ch===null&&S.i<S.qs.length){e.preventDefault();return answer(n)}
+  if(e.key==="Enter"&&S&&!S.over&&S.ch===null&&S.i<S.qs.length&&S.qs[S.i].k>1&&document.activeElement.id!=="bCheck"){e.preventDefault();return check()}
+  if(e.key==="Enter"&&S&&!S.over&&S.ch!==null&&document.activeElement.id!=="bNext"){e.preventDefault();next()}
+});
+const chrome=()=>{
+  if(!EX){for(const x of document.querySelectorAll('.tabs a[data-v="exam"],#bExam,#howExam'))x.remove();return}
+  $("bExam").textContent=`Mock exam: ${EXAM_N} questions, ${EX.minutes} min`;
+  $("howExam").innerHTML=`<b>Mock exam</b> picks a fixed share of questions from each exam domain, at random. It ignores your history${OPT.size?`, and leaves out ${esc(optNames)}, which the current exam outline doesn't list`:""}.`;
+};
+const boot=d=>{chrome();load();if(!st.n&&d&&d.st&&d.st.s){st=d.st;migrate()}if(SP){$("cListen").checked=!!st.listen;$("cSlow").checked=!!st.slow}renderSide();window.addEventListener("hashchange",route);route();loadLessons().then(()=>{const v=document.body.dataset.view;if(v==="learn"||v==="lesson")route()})};
+if(window.claude?.hot?.snapshot)window.claude.hot.snapshot(()=>({st}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

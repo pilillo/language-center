@@ -1,0 +1,17 @@
+[
+ {"id":"aorist","title":"The simple past (aorist) of regular verbs","domain":"grammar","topic":"aorist","minutes":5,"file":"01-aorist.md","keys":["γράψ","διάβασ","πλήρωσ","μίλησ","μπόρεσ","άρχισ","ταξιδέψ","augment","stress"]},
+ {"id":"irregular","title":"Irregular pasts you can't avoid","domain":"grammar","topic":"aorist","minutes":5,"file":"02-irregular.md","keys":["είδα","ήρθ","έφαγ","ήπια","είπ","βρήκ","πήγα","πήρα","έφυγ","ήμουν","είχα"]},
+ {"id":"imperfect","title":"Imperfect or aorist? Two ways to talk about the past","domain":"grammar","topic":"imperfect","minutes":5,"file":"03-imperfect.md","keys":["imperfect","habit","ενώ","κάθε","ούσα","πήγαινα","έπαιζα"]},
+ {"id":"future","title":"The future with θα and the να-clause","domain":"grammar","topic":"future","minutes":5,"file":"04-future.md","keys":["θα","να","ας","future"]},
+ {"id":"imperative","title":"Giving instructions: the imperative","domain":"grammar","topic":"imperative","minutes":5,"file":"05-imperative.md","keys":["imperative","polite","μην","-τε","έλα","πες","πάρτε"]},
+ {"id":"pronouns","title":"Short object pronouns: τον ξέρω, μου αρέσει","domain":"grammar","topic":"pronouns","minutes":5,"file":"06-pronouns.md","keys":["pronoun","αρέσ","τον","της","before the verb"]},
+ {"id":"genitive","title":"The genitive and comparing things","domain":"grammar","topic":"genitive","minutes":5,"file":"07-genitive.md","keys":["genitive","του","της","των","τερος","πιο","από"]},
+ {"id":"routine","title":"Daily routine and how often","domain":"situations","topic":"routine","minutes":4,"file":"08-routine.md","keys":["ξυπν","σηκώ","κοιμ","ντύ","συχνά","σπάνια","συνήθως","βράδυ"]},
+ {"id":"services","title":"Shopping for clothes, the bank and the post office","domain":"situations","topic":"services","minutes":4,"file":"09-services.md","keys":["νούμερο","δοκιμ","ανάληψη","κατάθεση","δέμα","συστημένο","ταυτότητα","κάρτα"]},
+ {"id":"travel","title":"Travel: booking, tickets, car and customs","domain":"situations","topic":"travel","minutes":4,"file":"10-travel.md","keys":["κράτηση","θέση","επιστροφή","αποβάθρα","πύλη","νοικιάσ","γεμίστε","δηλώσετε","διαβατήριο"]},
+ {"id":"health","title":"At the doctor's and the pharmacy","domain":"situations","topic":"health","minutes":4,"file":"11-health.md","keys":["κρύωσα","πονόλαιμο","συνταγή","χάπι","εδώ και","πλάτη","ζαλίζομαι","φαρμακείο"]},
+ {"id":"social","title":"Invitations, wishes and Greek customs","domain":"situations","topic":"social","minutes":4,"file":"12-social.md","keys":["καλορίζικο","ζήσετε","συγχαρητήρια","ανέστη","ευχαρίστως","βασιλόπιτα","κάλαντα","χρόνια πολλά","δυστυχώς"]},
+ {"id":"work","title":"Work and study","domain":"situations","topic":"work","minutes":4,"file":"13-work.md","keys":["μισθ","ρεπό","απεργ","συνάδελφ","άδεια","βάρδι","εγγραφ","αίτηση","άνεργος"]},
+ {"id":"connectors","title":"Linking words: αλλά, γιατί, όταν, αν, ενώ","domain":"reading","topic":"connectors","minutes":4,"file":"14-connectors.md","keys":["αλλά","γιατί","γι' αυτό","όταν","μόλις","ενώ","ότι","ό,τι","που"]},
+ {"id":"texts","title":"Reading emails, ads, notices and forms","domain":"reading","topic":"texts","minutes":5,"file":"15-texts.md","keys":["εκτίμηση","αξιότιμε","επώνυμο","ζητειται","ενοικιαζεται","λόγω","επιπλωμένο","υπογραφή","email"]}
+]

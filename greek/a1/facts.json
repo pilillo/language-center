@@ -1,0 +1,554 @@
+{
+ "sources": {
+  "syllabus-a1": "https://www.greek-language.gr/certification/node/97.html",
+  "article": "https://www.greek-language.gr/digitalResources/modern_greek/tools/lexica/glossology_edu/iframe.html?heading=4&id=110",
+  "lex-ωμέγα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%89%CE%BC%CE%AD%CE%B3%CE%B1&dq=",
+  "lex-σίγμα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CE%AF%CE%B3%CE%BC%CE%B1&dq=",
+  "lex-τον": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%84%CE%BF%CE%BD&dq=",
+  "lex-ποτέ": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%BF%CF%84%CE%AD&dq=",
+  "lex-ευχαριστώ": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B5%CF%85%CF%87%CE%B1%CF%81%CE%B9%CF%83%CF%84%CF%8E&dq=",
+  "lex-αύριο": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CF%8D%CF%81%CE%B9%CE%BF&dq=",
+  "lex-μπίρα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BC%CF%80%CE%AF%CF%81%CE%B1&dq=",
+  "lex-ντομάτα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BD%CF%84%CE%BF%CE%BC%CE%AC%CF%84%CE%B1&dq=",
+  "lex-τσάι": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%84%CF%83%CE%AC%CE%B9&dq=",
+  "lex-γκαράζ": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B3%CE%BA%CE%B1%CF%81%CE%AC%CE%B6&dq=",
+  "lex-συγγνώμη": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%85%CE%B3%CE%B3%CE%BD%CF%8E%CE%BC%CE%B7&dq=",
+  "lex-γιαγιά": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B3%CE%B9%CE%B1%CE%B3%CE%B9%CE%AC&dq=",
+  "lex-παππούς": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%B1%CF%80%CF%80%CE%BF%CF%8D%CF%82&dq=",
+  "lex-οδός": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BF%CE%B4%CF%8C%CF%82&dq=",
+  "lex-έξοδος": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%AD%CE%BE%CE%BF%CE%B4%CE%BF%CF%82&dq=",
+  "lex-είσοδος": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B5%CE%AF%CF%83%CE%BF%CE%B4%CE%BF%CF%82&dq=",
+  "lex-κρέας": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CF%81%CE%AD%CE%B1%CF%82&dq=",
+  "lex-γάλα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B3%CE%AC%CE%BB%CE%B1&dq=",
+  "lex-παιδί": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%B1%CE%B9%CE%B4%CE%AF&dq=",
+  "lex-Σάββατο": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%A3%CE%AC%CE%B2%CE%B2%CE%B1%CF%84%CE%BF&dq=",
+  "lex-Δευτέρα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%94%CE%B5%CF%85%CF%84%CE%AD%CF%81%CE%B1&dq=",
+  "lex-Πέμπτη": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%A0%CE%AD%CE%BC%CF%80%CF%84%CE%B7&dq=",
+  "lex-εκατό": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B5%CE%BA%CE%B1%CF%84%CF%8C&dq=",
+  "lex-ένας": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%AD%CE%BD%CE%B1%CF%82&dq=",
+  "lex-τρεις": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%84%CF%81%CE%B5%CE%B9%CF%82&dq=",
+  "lex-τέσσερις": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%84%CE%AD%CF%83%CF%83%CE%B5%CF%81%CE%B9%CF%82&dq=",
+  "lex-τρώω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%84%CF%81%CF%8E%CF%89&dq=",
+  "lex-πηγαίνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%B7%CE%B3%CE%B1%CE%AF%CE%BD%CF%89&dq=",
+  "lex-λέω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BB%CE%AD%CF%89&dq=",
+  "lex-ακούω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CE%BA%CE%BF%CF%8D%CF%89&dq=",
+  "lex-μιλώ": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BC%CE%B9%CE%BB%CF%8E&dq=",
+  "lex-καλημέρα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%B1%CE%BB%CE%B7%CE%BC%CE%AD%CF%81%CE%B1&dq=",
+  "lex-καλησπέρα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%B1%CE%BB%CE%B7%CF%83%CF%80%CE%AD%CF%81%CE%B1&dq=",
+  "lex-καληνύχτα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%B1%CE%BB%CE%B7%CE%BD%CF%8D%CF%87%CF%84%CE%B1&dq=",
+  "lex-χαίρω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%87%CE%B1%CE%AF%CF%81%CF%89&dq=",
+  "lex-ναι": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BD%CE%B1%CE%B9&dq=",
+  "lex-ωθώ": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%89%CE%B8%CF%8E&dq=",
+  "lex-έλκω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%AD%CE%BB%CE%BA%CF%89&dq=",
+  "lex-γιατρός": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B3%CE%B9%CE%B1%CF%84%CF%81%CF%8C%CF%82&dq=",
+  "lex-γιατί": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B3%CE%B9%CE%B1%CF%84%CE%AF&dq=",
+  "lex-δεν": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B4%CE%B5%CE%BD&dq=",
+  "lex-σε": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CE%B5&dq=",
+  "lex-ψηλός": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%88%CE%B7%CE%BB%CF%8C%CF%82&dq=",
+  "lex-ωραίος": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%89%CF%81%CE%B1%CE%AF%CE%BF%CF%82&dq=",
+  "lex-μικρός": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BC%CE%B9%CE%BA%CF%81%CF%8C%CF%82&dq=",
+  "lex-περίπτερο": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%B5%CF%81%CE%AF%CF%80%CF%84%CE%B5%CF%81%CE%BF&dq=",
+  "lex-καφές": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%B1%CF%86%CE%AD%CF%82&dq=",
+  "lex-κρασί": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CF%81%CE%B1%CF%83%CE%AF&dq=",
+  "lex-χιονίζει": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%87%CE%B9%CE%BF%CE%BD%CE%AF%CE%B6%CE%B5%CE%B9&dq="
+ },
+ "facts": [
+  {
+   "claim": "ωμέγα is the 24th and last letter",
+   "source": "lex-ωμέγα",
+   "quote": "ωμέγα το [oméγa] ... εικοστού τέταρτου γράμματος του ελληνικού αλφαβήτου",
+   "in": [
+    "ωμέγα is the 24th and last",
+    "ωμέγα, the 24th and last"
+   ]
+  },
+  {
+   "claim": "final sigma is written at the end of the word",
+   "source": "lex-σίγμα",
+   "quote": "σίγμα το [síγma] ... που μπαίνει στο τέλος της λέξης",
+   "in": [
+    "and **ς** at the end"
+   ]
+  },
+  {
+   "claim": "monosyllables are not accented",
+   "source": "lex-τον",
+   "quote": "Οι μονοσύλλαβες λέξεις δεν τονίζονται",
+   "in": [
+    "Words of one syllable are not accented",
+    "Words of one syllable like και, το, σε have none"
+   ]
+  },
+  {
+   "claim": "ποτέ means never",
+   "source": "lex-ποτέ",
+   "quote": "ποτέ [poté] επίρρ. : 1. με αρνητική σημασία",
+   "in": [
+    "πότε = when?, ποτέ = never",
+    "ποτέ (stress on the last syllable) = never"
+   ]
+  },
+  {
+   "claim": "ευχαριστώ is pronounced efxaristó",
+   "source": "lex-ευχαριστώ",
+   "quote": "ευχαριστώ [efxaristó]",
+   "in": [
+    "*ευχαριστώ* [efxaristó]",
+    "ευχαριστώ [efxaristó]."
+   ]
+  },
+  {
+   "claim": "αύριο is pronounced ávrio",
+   "source": "lex-αύριο",
+   "quote": "αύριο [ávrio]",
+   "in": [
+    "*αύριο* [ávrio]",
+    "αύριο [ávrio]. It is af"
+   ]
+  },
+  {
+   "claim": "μπίρα is feminine, pronounced bíra",
+   "source": "lex-μπίρα",
+   "quote": "μπίρα η [bíra]",
+   "in": [
+    "*μπίρα* [bíra]",
+    "μπίρα [bíra]. β is v"
+   ]
+  },
+  {
+   "claim": "ντομάτα is pronounced domáta",
+   "source": "lex-ντομάτα",
+   "quote": "ντομάτα η [domáta]",
+   "in": [
+    "*ντομάτα* [domáta]",
+    "ντομάτα [domáta]."
+   ]
+  },
+  {
+   "claim": "τσάι is pronounced tsái",
+   "source": "lex-τσάι",
+   "quote": "τσάι το [tsái]",
+   "in": [
+    "*τσάι* [tsái]",
+    "τσάι has two syllables, [tsái]"
+   ]
+  },
+  {
+   "claim": "γκαράζ is pronounced garáz",
+   "source": "lex-γκαράζ",
+   "quote": "γκαράζ το [garáz]",
+   "in": [
+    "*γκαράζ* [garáz]"
+   ]
+  },
+  {
+   "claim": "συγγνώμη is pronounced siŋγnómi",
+   "source": "lex-συγγνώμη",
+   "quote": "συγγνώμη η [siŋγnómi]",
+   "in": [
+    "*συγγνώμη* [siŋγnómi]"
+   ]
+  },
+  {
+   "claim": "γιαγιά is pronounced jajá",
+   "source": "lex-γιαγιά",
+   "quote": "γιαγιά η [jajá]",
+   "in": [
+    "*γιαγιά* [jajá]",
+    "γιαγιά [jajá]. The ι here"
+   ]
+  },
+  {
+   "claim": "παππούς is masculine, pronounced papús",
+   "source": "lex-παππούς",
+   "quote": "παππούς ο [papús]",
+   "in": [
+    "*παππούς* [papús]",
+    "παππούς [papús]."
+   ]
+  },
+  {
+   "claim": "οδός is feminine",
+   "source": "lex-οδός",
+   "quote": "οδός η [oδós]",
+   "in": [
+    "*η οδός*, street in addresses",
+    "η οδός. Others: η έξοδος, η είσοδος"
+   ]
+  },
+  {
+   "claim": "έξοδος is feminine",
+   "source": "lex-έξοδος",
+   "quote": "έξοδος η [éksoδos]",
+   "in": [
+    "*η έξοδος*, exit",
+    "η έξοδος (exit) is feminine"
+   ]
+  },
+  {
+   "claim": "είσοδος is feminine",
+   "source": "lex-είσοδος",
+   "quote": "είσοδος η [ísoδos]",
+   "in": [
+    "*η είσοδος*, entrance"
+   ]
+  },
+  {
+   "claim": "κρέας is neuter",
+   "source": "lex-κρέας",
+   "quote": "κρέας το [kréas]",
+   "in": [
+    "**το κρέας** (meat)",
+    "το κρέας (meat) is neuter despite its -ας ending"
+   ]
+  },
+  {
+   "claim": "γάλα is neuter",
+   "source": "lex-γάλα",
+   "quote": "γάλα το [γála]",
+   "in": [
+    "**το γάλα** (milk)",
+    "το γάλα (milk) is neuter even though it ends in -α"
+   ]
+  },
+  {
+   "claim": "παιδί is neuter and covers either sex",
+   "source": "lex-παιδί",
+   "quote": "παιδί το [peδí] ... αρσενικού ή θηλυκού γένους",
+   "in": [
+    "**το παιδί** (child) is neuter, whether boy or girl",
+    "το παιδί is a neuter noun"
+   ]
+  },
+  {
+   "claim": "Σάββατο is neuter",
+   "source": "lex-Σάββατο",
+   "quote": "Σάββατο το [sávato]",
+   "in": [
+    "All are feminine except **το Σάββατο**",
+    "Σάββατο is the only neuter day"
+   ]
+  },
+  {
+   "claim": "Δευτέρα is the second day counting from Sunday",
+   "source": "lex-Δευτέρα",
+   "quote": "Δευτέρα η [δeftéra] ... η δεύτερη μέρα της εβδομάδας, αρχίζοντας από την",
+   "in": [
+    "(\"second\" day, counting from Sunday)",
+    "Δευτέρα is Monday (the second day counting from Sunday)"
+   ]
+  },
+  {
+   "claim": "Πέμπτη is the fifth day counting from Sunday",
+   "source": "lex-Πέμπτη",
+   "quote": "Πέμπτη η [pémpti & pémti] Ο30 : η πέμπτη κατά σειρά (με πρώτη την",
+   "in": [
+    "**Πέμπτη** (fifth)",
+    "Counting from Sunday, Thursday is the fifth day"
+   ]
+  },
+  {
+   "claim": "εκατόν is used in 101-199",
+   "source": "lex-εκατό",
+   "quote": "εκατό [ekató] & (μόνο για τα αριθμητικά με δύο ή περισσότερες λέξεις από το 101-199) εκατόν",
+   "in": [
+    "101–199 use **εκατόν**",
+    "from 101 to 199 it becomes εκατόν"
+   ]
+  },
+  {
+   "claim": "ένας, μία/μια, ένα",
+   "source": "lex-ένας",
+   "quote": "ένας 1 μία / μια ένα",
+   "in": [
+    "a/one: <b>ένας, μία/μια, ένα</b>"
+   ]
+  },
+  {
+   "claim": "τρεις / τρία",
+   "source": "lex-τρεις",
+   "quote": "τρεις -εις -ία [trís]",
+   "in": [
+    "3 τρεις/τρία"
+   ]
+  },
+  {
+   "claim": "τέσσερις / τέσσερα",
+   "source": "lex-τέσσερις",
+   "quote": "τέσσερις -ις -α [téseris]",
+   "in": [
+    "4 τέσσερις/τέσσερα"
+   ]
+  },
+  {
+   "claim": "present of τρώω",
+   "source": "lex-τρώω",
+   "quote": "τρως, τρώ(γ)ει, τρώμε, τρώτε, τρώνε",
+   "in": [
+    "τρώω: τρως, τρώει",
+    "τρώω, τρως, τρώει"
+   ]
+  },
+  {
+   "claim": "present of πάω",
+   "source": "lex-πηγαίνω",
+   "quote": "πηγαίνω [pijéno] & πάω [páo] Ρ πας, πάει, πάμε, πάτε, πάνε",
+   "in": [
+    "πάω: πας, πάει"
+   ]
+  },
+  {
+   "claim": "present of λέω",
+   "source": "lex-λέω",
+   "quote": "ενεστ. λες, λέει, λέμε, λέτε, λένε",
+   "in": [
+    "λέω, λες, λέει, λέμε, λέτε, λένε"
+   ]
+  },
+  {
+   "claim": "present of ακούω",
+   "source": "lex-ακούω",
+   "quote": "ενεστ. ακούς, ακούει, ακούμε, ακούτε",
+   "in": [
+    "ακούω have short forms: πας, τρως, λες, ακούς"
+   ]
+  },
+  {
+   "claim": "μιλώ also μιλάω",
+   "source": "lex-μιλώ",
+   "quote": "μιλώ [miló] & -άω",
+   "in": [
+    "μιλ**άω** (or μιλώ)"
+   ]
+  },
+  {
+   "claim": "καλημέρα is for meeting in the morning",
+   "source": "lex-καλημέρα",
+   "quote": "καλημέρα [kaliméra] επιφ. : I. χαιρετισμός που απευθύνουμε σε κπ., όταν τον συναντήσουμε τις πρωινές ώρες",
+   "in": [
+    "**Καλημέρα**: good morning, when you meet someone in the morning"
+   ]
+  },
+  {
+   "claim": "καλησπέρα is for meeting in the afternoon or evening",
+   "source": "lex-καλησπέρα",
+   "quote": "καλησπέρα [kalispéra] επιφ. : χαιρετισμός που απευθύνουμε σε κπ. όταν τον συναντήσουμε τις απογευματινές ή τις βραδινές ώρες",
+   "in": [
+    "**Καλησπέρα**: good evening, when you meet someone in the afternoon or evening"
+   ]
+  },
+  {
+   "claim": "καληνύχτα is for parting at night or going to bed",
+   "source": "lex-καληνύχτα",
+   "quote": "καληνύχτα [kaliníxta] επιφ. : χαιρετισμός που απευθύνουμε σε κπ., όταν αποχωριζόμαστε τις νυχτερινές ώρες ή σε κπ. που πηγαίνει για ύπνο",
+   "in": [
+    "only when you **part** at night or someone goes to bed",
+    "Καληνύχτα is only for leaving at night or going to bed"
+   ]
+  },
+  {
+   "claim": "χαίρω πολύ when introduced",
+   "source": "lex-χαίρω",
+   "quote": "πολύ (για τη γνωριμία), όταν μας συστήσουν σε κπ.",
+   "in": [
+    "Χαίρω πολύ (pleased to meet you) is the standard reply to an introduction"
+   ]
+  },
+  {
+   "claim": "ναι is pronounced né and means yes",
+   "source": "lex-ναι",
+   "quote": "ναι [né] επίρρ. βεβ.",
+   "in": [
+    "**Ναι** [né] = yes"
+   ]
+  },
+  {
+   "claim": "ωθώ = push",
+   "source": "lex-ωθώ",
+   "quote": "ωθώ [oθó] ... σπρώχνω",
+   "in": [
+    "ΩΘΗΣΑΤΕ comes from *ωθώ* (to push)",
+    "ΩΘΗΣΑΤΕ comes from ωθώ, to push"
+   ]
+  },
+  {
+   "claim": "έλκω = pull",
+   "source": "lex-έλκω",
+   "quote": "έλκω [élko] ... τραβώ",
+   "in": [
+    "ΕΛΞΑΤΕ from *έλκω* (to pull)"
+   ]
+  },
+  {
+   "claim": "γιατρός serves both genders",
+   "source": "lex-γιατρός",
+   "quote": "γιατρός ο [jatrós] Ο17 θηλ. γιατρός [jatrós]",
+   "in": [
+    "*ο γιατρός* / *η γιατρός*: the same word for a male or female doctor"
+   ]
+  },
+  {
+   "claim": "γιατί also means because",
+   "source": "lex-γιατί",
+   "quote": "γιατί 1 [jatí] σύνδ. αιτιολ. : I. εισάγει δευτερεύουσες αιτιολογικές προτάσεις· επειδή",
+   "in": [
+    "**γιατί** asks *why* and also answers *because*",
+    "γιατί asks why and also answers because"
+   ]
+  },
+  {
+   "claim": "δε before some consonants",
+   "source": "lex-δεν",
+   "quote": "δεν [δén] & δε 2 [δé] πριν από λέξη που αρχίζει από εξακολουθητικό σύμφωνο",
+   "in": [
+    "**δεν** (δε before some consonants)"
+   ]
+  },
+  {
+   "claim": "σε fuses with the article",
+   "source": "lex-σε",
+   "quote": "χάνει επίσης πάντοτε το -ε πριν από το τ- του άρθρου και γράφεται μαζί με αυτό ως μία λέξη",
+   "in": [
+    "σε + article is written as one word",
+    "σε + το is always written στο"
+   ]
+  },
+  {
+   "claim": "ψηλός -ή -ό",
+   "source": "lex-ψηλός",
+   "quote": "ψηλός -ή -ό [psilós]",
+   "in": [
+    "feminine: ψηλή"
+   ]
+  },
+  {
+   "claim": "ωραίος -α -ο",
+   "source": "lex-ωραίος",
+   "quote": "ωραίος -α -ο [oréos]",
+   "in": [
+    "ωραίος, ωραία, ωραίο"
+   ]
+  },
+  {
+   "claim": "μικρός -ή -ό",
+   "source": "lex-μικρός",
+   "quote": "μικρός -ή -ό [mikrós]",
+   "in": [
+    "*μικρός, μικρή, μικρό*"
+   ]
+  },
+  {
+   "claim": "περίπτερο is a street kiosk",
+   "source": "lex-περίπτερο",
+   "quote": "περίπτερο το [períptero] Ο40 : 1. μικρό οίκημα στο πεζοδρόμιο",
+   "in": [
+    "(a kiosk on the street)"
+   ]
+  },
+  {
+   "claim": "καφές is masculine",
+   "source": "lex-καφές",
+   "quote": "καφές ο [kafés]",
+   "in": [
+    "ο καφές and ο χυμός are masculine"
+   ]
+  },
+  {
+   "claim": "κρασί is neuter",
+   "source": "lex-κρασί",
+   "quote": "κρασί το [krasí]",
+   "in": [
+    "το κρασί (wine) is neuter"
+   ]
+  },
+  {
+   "claim": "χιονίζει = it snows",
+   "source": "lex-χιονίζει",
+   "quote": "χιονίζει [ x onízi] Ρ2 .1α μππ. χιονισμένος : 1. πέφτει χιόνι",
+   "in": [
+    "*Χιονίζει.* (It snows.)"
+   ]
+  },
+  {
+   "claim": "A1 readers recognise capital and small letters",
+   "source": "syllabus-a1",
+   "quote": "αναγνωρίζει τα γράμματα της αλφαβήτου, κεφαλαία και μικρά",
+   "in": [
+    "you must recognise every letter, capital and small"
+   ]
+  },
+  {
+   "claim": "A1 weather phrases are in the syllabus",
+   "source": "syllabus-a1",
+   "quote": "(έχει ήλιο, βρέχει, χιονίζει, φυσάει, κάνει κρύο/ζέστη)",
+   "in": [
+    "talk about the weather by season"
+   ]
+  },
+  {
+   "claim": "single and double rooms are in the A1 syllabus",
+   "source": "syllabus-a1",
+   "quote": "(μονόκλινο, δίκλινο)",
+   "in": [
+    "**μονόκλινο** (single), **δίκλινο**"
+   ]
+  },
+  {
+   "claim": "A1 health vocabulary: πονώ, έχω πυρετό, βήχω",
+   "source": "syllabus-a1",
+   "quote": "(πονώ, έχω πυρετό, βήχω)",
+   "in": [
+    "**Έχω πυρετό.** (I have a fever.) **Βήχω.**"
+   ]
+  },
+  {
+   "claim": "Shops named in the A1 syllabus include φούρνος, κρεοπωλείο",
+   "source": "syllabus-a1",
+   "quote": "(π.χ. φούρνος, κρεοπωλείο, κτλ.)",
+   "in": [
+    "| το κρεοπωλείο | meat (butcher) |"
+   ]
+  },
+  {
+   "claim": "Name days etc: sociolinguistic elements include customs",
+   "source": "syllabus-a1",
+   "quote": "(Χριστούγεννα, βασιλόπιτα, κάλαντα, Πάσχα)",
+   "in": [
+    "Greeks celebrate their **name day**"
+   ]
+  },
+  {
+   "claim": "final -ν of the article before vowels and κ π τ ξ ψ μπ ντ γγ/γκ τσ τζ",
+   "source": "article",
+   "quote": "Προσθέτουμε τελικό - ν στην αιτιατική πτώση ... μπροστά από συγκεκριμένα σύμφωνα ( κ, π, τ, ξ, ψ, μπ, ντ, γγ/γκ, τσ και τζ )",
+   "in": [
+    "before a vowel and before κ, π, τ, ξ, ψ, μπ, ντ, γκ, τσ, τζ",
+    "keeps -ν before vowels and κ, π, τ, ξ, ψ, μπ, ντ, γκ, τσ, τζ"
+   ]
+  },
+  {
+   "claim": "the -ν distinguishes masculine τον from neuter το",
+   "source": "article",
+   "quote": "γίνεται σαφέστερη η διαφορά της αιτιατικής πτώσης του αρσενικού τύπου ( τον ) από την αντίστοιχη πτώση του ουδέτερου τύπου ( το )",
+   "in": [
+    "The -ν also makes masculine **τον** easy to tell apart from neuter *το*"
+   ]
+  },
+  {
+   "claim": "masculine indefinite accusative is έναν",
+   "source": "article",
+   "quote": "Στο αόριστο άρθρο αρσενικού γένους χρησιμοποιούμε τον τύπο έναν",
+   "in": [
+    "so the accusative έναν"
+   ]
+  },
+  {
+   "claim": "indefinite articles have no plural",
+   "source": "article",
+   "quote": "Τα αόριστα άρθρα δεν διαθέτουν πληθυντικό αριθμό",
+   "in": [
+    "There is no plural \"a\""
+   ]
+  }
+ ]
+}

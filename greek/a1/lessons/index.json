@@ -1,0 +1,16 @@
+[
+ {"id":"alphabet","title":"The Greek alphabet in one sitting","domain":"script","topic":"alphabet","minutes":5,"file":"01-alphabet.md","keys":["letter","alphabet","capital","sigma","ς","sounds like","read"]},
+ {"id":"sounds","title":"Letter pairs and the stress mark","domain":"script","topic":"sounds","minutes":5,"file":"02-sounds.md","keys":["ου","αι","ευ","αυ","μπ","ντ","accent","stress","syllable","question mark"]},
+ {"id":"greetings","title":"Greetings, introductions and politeness","domain":"situations","topic":"greetings","minutes":4,"file":"03-greetings.md","keys":["καλημέρα","καλησπέρα","καληνύχτα","γεια","χαίρω","παρακαλώ","συγγνώμη","polite","λένε"]},
+ {"id":"nouns","title":"Nouns, gender and the article","domain":"grammar","topic":"nouns","minutes":5,"file":"04-nouns.md","keys":["neuter","feminine","masculine","article","plural","gender"]},
+ {"id":"present","title":"The present tense: είμαι, έχω and the three verb families","domain":"grammar","topic":"present","minutes":5,"file":"05-present.md","keys":["είμαι","έχει","ending","verb","person","εμείς","εσύ"]},
+ {"id":"numbers","title":"Numbers, time, days and prices","domain":"situations","topic":"numbers","minutes":5,"file":"06-numbers.md","keys":["ευρώ","ώρα","τέταρτο","μισή","δευτέρα","σάββατο","τρεις","τέσσερ","εκατό","day"]},
+ {"id":"questions","title":"Asking questions and saying no","domain":"grammar","topic":"questions","minutes":4,"file":"07-questions.md","keys":["δεν","μην","πότε","ποτέ","πού","ποιο","γιατί","question","negative"]},
+ {"id":"cases","title":"The accusative and σε, από, με, για","domain":"grammar","topic":"cases","minutes":5,"file":"08-cases.md","keys":["accusative","στην","στο","στα","από","τον","έναν","final -ν"]},
+ {"id":"family","title":"People, family, home and work","domain":"situations","topic":"family","minutes":4,"file":"09-family.md","keys":["γιαγιά","παππούς","παιδιά","χρονών","κουζίνα","γιατρός","φοιτήτρια","άντρας","family"]},
+ {"id":"adjpron","title":"Adjectives, my/your and personal pronouns","domain":"grammar","topic":"adjpron","minutes":5,"file":"10-adjpron.md","keys":["adjective","agree","μου","του","της","αυτή","εσύ","μπλε"]},
+ {"id":"food","title":"Café, taverna and shops","domain":"situations","topic":"food","minutes":4,"file":"11-food.md","keys":["λογαριασμό","καφέ","φούρνο","φαρμακείο","μανάβικο","όρεξη","κιλό","menu"]},
+ {"id":"around","title":"Getting around: transport, directions, hotel","domain":"situations","topic":"around","minutes":4,"file":"12-around.md","keys":["δεξιά","αριστερά","ευθεία","πλοίο","εισιτήριο","μονόκλινο","αφίξεις","στάση","καθυστέρηση"]},
+ {"id":"weather","title":"Weather, the body and feeling unwell","domain":"situations","topic":"weather","minutes":4,"file":"13-weather.md","keys":["βρέχει","χιονίζει","ζέστη","πονάει","πονάνε","πυρετό","περαστικά","καλοκαίρι","πόδι"]},
+ {"id":"reading","title":"Reading signs, notes and timetables","domain":"reading","topic":"reading","minutes":5,"file":"14-reading.md","keys":["sign","ωθησατε","εξοδος","κλειστο","note","message","εκτός","board"]}
+]

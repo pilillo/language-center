@@ -1,0 +1,5 @@
+# Downloaded official pages (third-party, copyrighted): re-created by tools/check_facts.py
+*/*/sources/
+.DS_Store
+node_modules/
+__pycache__/

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Center</title>
+<meta name="description" content="Free language courses by CEFR level: short lessons, 10-question sprints with explanations, spaced review and timed level checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Language Center <span class="sub">Learn a language in short sprints</span></h1>
+  <p class="lead">Each course is organised by CEFR level (A1 to C2). Read a 4-minute lesson, test it with a 10-question sprint, see why every answer is right or wrong, and let the questions you miss come back on a spaced schedule. Every level ends with a timed level check.</p>
+</div></header>
+<main class="band"><div class="wrap">
+  <div class="grid" id="langs"></div>
+</div></main>
+<footer class="band"><div class="wrap">Progress is saved in this browser only. All questions are original.</div></footer>
+<script>
+// Add a language: one entry here plus a folder with its own index.html (level picker).
+const LANGS = [
+  {path: "greek/", native: "Ελληνικά", name: "Modern Greek", levels: ["A1", "A2"], keys: ["greek-a1-v1", "greek-a2-v1"]}
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const answered = keys => keys.reduce((n, k) => {
+  try { const st = JSON.parse(localStorage.getItem(k)); return n + (st && st.s ? Object.keys(st.s).length : 0); } catch (e) { return n; }
+}, 0);
+document.getElementById("langs").innerHTML = LANGS.map(l => {
+  const n = answered(l.keys);
+  return `<a class="card" href="${l.path}"><div class="code" lang="el">${esc(l.native)}</div><div class="name">${esc(l.name)}</div>
+    <p>Levels available: ${l.levels.join(", ")}. More levels coming.</p>
+    <div class="meta">${n ? `${n} questions answered so far` : "Not started"}</div></a>`;
+}).join("") + `<div class="card soon"><div class="code">+</div><div class="name">More languages</div><p>Coming soon.</p></div>`;
+</script>
+</body>
+</html>

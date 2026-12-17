@@ -1,0 +1,26 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"        # Mondays: download the official sources again
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Install jsdom for the smoke test
+        run: npm install --prefix /tmp/t jsdom marked@12.0.2 --silent
+      - name: Build, app and audio tests
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: NODE_PATH=/tmp/t/node_modules tools/check_all.sh --no-facts
+      - name: Facts against freshly downloaded official sources, plus all tests
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: NODE_PATH=/tmp/t/node_modules tools/check_all.sh --fetch
+      - name: Built pages are committed
+        run: git diff --exit-code -- '*/*/index.html' || (echo "index.html is out of date: run tools/check_all.sh and commit" && exit 1)

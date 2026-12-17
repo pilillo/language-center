@@ -1,0 +1,455 @@
+{
+ "sources": {
+  "syllabus-a2": "https://www.greek-language.gr/certification/node/98.html",
+  "lex-βλέπω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B2%CE%BB%CE%AD%CF%80%CF%89&dq=",
+  "lex-βρίσκω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B2%CF%81%CE%AF%CF%83%CE%BA%CF%89&dq=",
+  "lex-παίρνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%B1%CE%AF%CF%81%CE%BD%CF%89&dq=",
+  "lex-δίνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B4%CE%AF%CE%BD%CF%89&dq=",
+  "lex-φεύγω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%86%CE%B5%CF%8D%CE%B3%CF%89&dq=",
+  "lex-μπαίνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BC%CF%80%CE%B1%CE%AF%CE%BD%CF%89&dq=",
+  "lex-βγαίνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B2%CE%B3%CE%B1%CE%AF%CE%BD%CF%89&dq=",
+  "lex-μαθαίνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BC%CE%B1%CE%B8%CE%B1%CE%AF%CE%BD%CF%89&dq=",
+  "lex-καταλαβαίνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%B1%CF%84%CE%B1%CE%BB%CE%B1%CE%B2%CE%B1%CE%AF%CE%BD%CF%89&dq=",
+  "lex-κάθομαι": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%AC%CE%B8%CE%BF%CE%BC%CE%B1%CE%B9&dq=",
+  "lex-πλένω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%BB%CE%AD%CE%BD%CF%89&dq=",
+  "lex-φέρνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%86%CE%AD%CF%81%CE%BD%CF%89&dq=",
+  "lex-αφήνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CF%86%CE%AE%CE%BD%CF%89&dq=",
+  "lex-ανεβαίνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CE%BD%CE%B5%CE%B2%CE%B1%CE%AF%CE%BD%CF%89&dq=",
+  "lex-κατεβαίνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%B1%CF%84%CE%B5%CE%B2%CE%B1%CE%AF%CE%BD%CF%89&dq=",
+  "lex-στέλνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%84%CE%AD%CE%BB%CE%BD%CF%89&dq=",
+  "lex-κάνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%AC%CE%BD%CF%89&dq=",
+  "lex-πίνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%AF%CE%BD%CF%89&dq=",
+  "lex-μένω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BC%CE%AD%CE%BD%CF%89&dq=",
+  "lex-έρχομαι": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%AD%CF%81%CF%87%CE%BF%CE%BC%CE%B1%CE%B9&dq=",
+  "lex-είμαι": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B5%CE%AF%CE%BC%CE%B1%CE%B9&dq=",
+  "lex-έχω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%AD%CF%87%CF%89&dq=",
+  "lex-θέλω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B8%CE%AD%CE%BB%CF%89&dq=",
+  "lex-ξέρω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BE%CE%AD%CF%81%CF%89&dq=",
+  "lex-λέω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BB%CE%AD%CF%89&dq=",
+  "lex-τρώω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%84%CF%81%CF%8E%CF%89&dq=",
+  "lex-πηγαίνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%B7%CE%B3%CE%B1%CE%AF%CE%BD%CF%89&dq=",
+  "lex-ακούω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CE%BA%CE%BF%CF%8D%CF%89&dq=",
+  "lex-καλός": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%B1%CE%BB%CF%8C%CF%82&dq=",
+  "lex-χειρότερος": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%87%CE%B5%CE%B9%CF%81%CF%8C%CF%84%CE%B5%CF%81%CE%BF%CF%82&dq=",
+  "lex-κρυώνω": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CF%81%CF%85%CF%8E%CE%BD%CF%89&dq=",
+  "lex-συνταγή": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%85%CE%BD%CF%84%CE%B1%CE%B3%CE%AE&dq=",
+  "lex-ρεπό": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%81%CE%B5%CF%80%CF%8C&dq=",
+  "lex-συνάδελφος": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%85%CE%BD%CE%AC%CE%B4%CE%B5%CE%BB%CF%86%CE%BF%CF%82&dq=",
+  "lex-διευθυντής": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B4%CE%B9%CE%B5%CF%85%CE%B8%CF%85%CE%BD%CF%84%CE%AE%CF%82&dq=",
+  "lex-δίδακτρα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B4%CE%AF%CE%B4%CE%B1%CE%BA%CF%84%CF%81%CE%B1&dq=",
+  "lex-βασιλόπιτα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B2%CE%B1%CF%83%CE%B9%CE%BB%CF%8C%CF%80%CE%B9%CF%84%CE%B1&dq=",
+  "lex-κάλαντα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%AC%CE%BB%CE%B1%CE%BD%CF%84%CE%B1&dq="
+ },
+ "facts": [
+  {
+   "claim": "βλέπω: aorist είδα, imperative δες, dependent δει",
+   "source": "lex-βλέπω",
+   "quote": "βλέπω [vlépo] ... αόρ. είδα, προστ. δες, απαρέμφ. δει",
+   "in": [
+    "| βλέπω | **είδα** |",
+    "| βλέπω | είδα | θα **δω**, δεις, δει |",
+    "| βλέπω | **δες** |"
+   ]
+  },
+  {
+   "claim": "βρίσκω: βρήκα, βρες, βρει",
+   "source": "lex-βρίσκω",
+   "quote": "αόρ. βρήκα και (λαϊκότρ.) ήβρα, προστ. βρες, απαρέμφ. βρει",
+   "in": [
+    "| βρίσκω | **βρήκα** |",
+    "| βρίσκω | βρήκα | θα **βρω**, βρεις, βρει |",
+    "| βρίσκω | **βρες** |"
+   ]
+  },
+  {
+   "claim": "παίρνω: πήρα, πάρει",
+   "source": "lex-παίρνω",
+   "quote": "παίρνω [pérno] -ομαι Ρ αόρ. πήρα, απαρέμφ. πάρει",
+   "in": [
+    "| παίρνω | **πήρα** |",
+    "| παίρνω | πήρα | θα **πάρω**, πάρεις, πάρει |"
+   ]
+  },
+  {
+   "claim": "δίνω: έδωσα",
+   "source": "lex-δίνω",
+   "quote": "δίνω [δíno] -ομαι Ρ αόρ. έδωσα",
+   "in": [
+    "| δίνω | **έδωσα** |"
+   ]
+  },
+  {
+   "claim": "φεύγω: έφυγα, φύγει",
+   "source": "lex-φεύγω",
+   "quote": "φεύγω [févγo] Ρ αόρ. έφυγα, απαρέμφ. φύγει",
+   "in": [
+    "| φεύγω | **έφυγα** |",
+    "| φεύγω | έφυγα | θα **φύγω** |"
+   ]
+  },
+  {
+   "claim": "μπαίνω: μπήκα, μπες",
+   "source": "lex-μπαίνω",
+   "quote": "μπαίνω [béno] Ρ αόρ. μπήκα, προστ. μπες",
+   "in": [
+    "**μπήκα / βγήκα**",
+    "**μπες** / **βγες**"
+   ]
+  },
+  {
+   "claim": "βγαίνω: βγήκα, βγες",
+   "source": "lex-βγαίνω",
+   "quote": "βγαίνω [vjéno] Ρ αόρ. βγήκα, προστ. βγες",
+   "in": [
+    "**μπήκα / βγήκα**",
+    "**μπες** / **βγες**"
+   ]
+  },
+  {
+   "claim": "μαθαίνω: έμαθα",
+   "source": "lex-μαθαίνω",
+   "quote": "μαθαίνω [maθéno] -ομαι Ρ αόρ. έμαθα",
+   "in": [
+    "| μαθαίνω | **έμαθα** |"
+   ]
+  },
+  {
+   "claim": "καταλαβαίνω: κατάλαβα",
+   "source": "lex-καταλαβαίνω",
+   "quote": "καταλαβαίνω [katalavéno] Ρ αόρ. κατάλαβα",
+   "in": [
+    "| καταλαβαίνω | **κατάλαβα** |"
+   ]
+  },
+  {
+   "claim": "κάθομαι: κάθισα / έκατσα",
+   "source": "lex-κάθομαι",
+   "quote": "κάθομαι [káθome] Ρ αόρ. κάθισα και (προφ.) έκατσα",
+   "in": [
+    "| κάθομαι | **κάθισα** (or έκατσα) |"
+   ]
+  },
+  {
+   "claim": "πλένω: έπλυνα",
+   "source": "lex-πλένω",
+   "quote": "πλένω [pléno] -ομαι Ρ αόρ. έπλυνα",
+   "in": [
+    "πλένω → έπλυνα → πλύνε"
+   ]
+  },
+  {
+   "claim": "φέρνω: έφερα",
+   "source": "lex-φέρνω",
+   "quote": "φέρνω [férno] -ομαι Ρ αόρ. έφερα",
+   "in": [
+    "| φέρνω | **έφερα** |"
+   ]
+  },
+  {
+   "claim": "αφήνω imperative άφησε/άσε, αφήστε/άστε",
+   "source": "lex-αφήνω",
+   "quote": "προστ. άφησε και άσε, πληθ. αφήστε και άστε",
+   "in": [
+    "| αφήνω | **άφησε** or **άσε** | **αφήστε** or **άστε** |"
+   ]
+  },
+  {
+   "claim": "ανεβαίνω: ανέβηκα",
+   "source": "lex-ανεβαίνω",
+   "quote": "ανεβαίνω [anevéno] Ρ αόρ. ανέβηκα",
+   "in": [
+    "**ανέβηκα / κατέβηκα**"
+   ]
+  },
+  {
+   "claim": "κατεβαίνω: κατέβηκα",
+   "source": "lex-κατεβαίνω",
+   "quote": "κατεβαίνω [katevéno] Ρ αόρ. κατέβηκα",
+   "in": [
+    "**ανέβηκα / κατέβηκα**"
+   ]
+  },
+  {
+   "claim": "στέλνω: έστειλα",
+   "source": "lex-στέλνω",
+   "quote": "στέλνω [stélno] -ομαι Ρ αόρ. έστειλα",
+   "in": [
+    "| στέλνω | **έστειλα** |"
+   ]
+  },
+  {
+   "claim": "κάνω: έκανα for imperfect and aorist",
+   "source": "lex-κάνω",
+   "quote": "κάνω [káno] Ρ πρτ. έκανα, αόρ. έκανα",
+   "in": [
+    "**κάνω** → **έκανα** both for",
+    "κάνω has the same form, έκανα, for the imperfect and the aorist"
+   ]
+  },
+  {
+   "claim": "πίνω: ήπια, πιει",
+   "source": "lex-πίνω",
+   "quote": "πίνω [píno] -ομαι Ρ αόρ. ήπια, απαρέμφ. πιει",
+   "in": [
+    "| πίνω | **ήπια** |",
+    "| πίνω | ήπια | θα **πιω**, πιεις, πιει |"
+   ]
+  },
+  {
+   "claim": "μένω: έμεινα, μείνει",
+   "source": "lex-μένω",
+   "quote": "μένω [méno] Ρ αόρ. έμεινα, απαρέμφ. μείνει",
+   "in": [
+    "| μένω | **έμεινα** |",
+    "μένω → έμεινα → να μείνετε"
+   ]
+  },
+  {
+   "claim": "έρχομαι: ήρθα, έλα/ελάτε, έρθει",
+   "source": "lex-έρχομαι",
+   "quote": "έρχομαι [érxome] Ρ αόρ. ήρθα και ήλθα, προστ. έλα, ελάτε, απαρέμφ. έρθει",
+   "in": [
+    "| έρχομαι | **ήρθα** |",
+    "| έρχομαι | **έλα** | **ελάτε** |",
+    "| έρχομαι | ήρθα | θα **έρθω**, έρθεις, έρθει |"
+   ]
+  },
+  {
+   "claim": "είμαι: past ήμουν",
+   "source": "lex-είμαι",
+   "quote": "είμαι [íme] Ρ πρτ. ήμουν",
+   "in": [
+    "είμαι → **ήμουν**",
+    "είμαι has one past: ήμουν"
+   ]
+  },
+  {
+   "claim": "έχω: past είχα",
+   "source": "lex-έχω",
+   "quote": "έχω [éxo] Ρ πρτ. είχα",
+   "in": [
+    "έχω → **είχα**, είχες",
+    "έχω has a single past form: είχα"
+   ]
+  },
+  {
+   "claim": "θέλω: ήθελα",
+   "source": "lex-θέλω",
+   "quote": "θέλω [θélo] ... πρτ. ήθελα",
+   "in": [
+    "θέλω → **ήθελα**"
+   ]
+  },
+  {
+   "claim": "ξέρω: only ήξερα",
+   "source": "lex-ξέρω",
+   "quote": "ξέρω [kséro] Ρ (μόνο στο ενεστ. θ.) πρτ. ήξερα",
+   "in": [
+    "ξέρω → **ήξερα**",
+    "ξέρω has only an imperfect for the past: ήξερα"
+   ]
+  },
+  {
+   "claim": "λέω: έλεγα, είπα, πες, πει",
+   "source": "lex-λέω",
+   "quote": "πρτ. έλεγα, αόρ. είπα, προστ. πες, απαρέμφ. πει",
+   "in": [
+    "| λέω | **είπα** |",
+    "λέω → **έλεγα**",
+    "| λέω | **πες** |",
+    "| λέω | είπα | θα **πω**, πεις, πει |"
+   ]
+  },
+  {
+   "claim": "τρώω: έτρωγα, έφαγα, φάει",
+   "source": "lex-τρώω",
+   "quote": "πρτ. έτρωγα, αόρ. έφαγα, απαρέμφ. φάει",
+   "in": [
+    "| τρώω | **έφαγα** |",
+    "τρώω → **έτρωγα**",
+    "| τρώω | έφαγα | θα **φάω**, φας, φάει |"
+   ]
+  },
+  {
+   "claim": "πάω: πήγαινα, πήγα",
+   "source": "lex-πηγαίνω",
+   "quote": "πρτ. πήγαινα, αόρ. πήγα",
+   "in": [
+    "| πάω / πηγαίνω | **πήγα** |",
+    "πάω → **πήγαινα**"
+   ]
+  },
+  {
+   "claim": "ακούω: άκουγα",
+   "source": "lex-ακούω",
+   "quote": "πρτ. άκουγα, αόρ. άκουσα",
+   "in": [
+    "ακούω → **άκουγα**"
+   ]
+  },
+  {
+   "claim": "καλός → καλύτερος",
+   "source": "lex-καλός",
+   "quote": "καλός -ή -ό [kalós] συγκρ. καλύτερος",
+   "in": [
+    "καλός → **καλύτερος**",
+    "καλός has the irregular comparative καλύτερος"
+   ]
+  },
+  {
+   "claim": "χειρότερος is the comparative of κακός",
+   "source": "lex-χειρότερος",
+   "quote": "χειρότερος -η -ο [ x iróteros] Ε5 : συγκριτικός βαθμός του επιθέτου κακός",
+   "in": [
+    "κακός → **χειρότερος**",
+    "κακός → χειρότερος (irregular)"
+   ]
+  },
+  {
+   "claim": "κρυώνω also means catch a cold",
+   "source": "lex-κρυώνω",
+   "quote": "κρυολογώ: Θα κρυώσεις αν βγεις χωρίς παλτό",
+   "in": [
+    "(I caught a cold; from κρυώνω, also \"I'm cold\".)"
+   ]
+  },
+  {
+   "claim": "συνταγή = prescription",
+   "source": "lex-συνταγή",
+   "quote": "συνταγή η [sindají] Ο29 : 1α. γραπτή εντολή γιατρού προς φαρμακοποιό",
+   "in": [
+    "η συνταγή is a prescription (and also a recipe)"
+   ]
+  },
+  {
+   "claim": "ρεπό is indeclinable, a day off",
+   "source": "lex-ρεπό",
+   "quote": "ρεπό το [repó] Ο (άκλ.) ... τακτή ημέρα ανάπαυσης εργαζομένου",
+   "in": [
+    "**ρεπό** = day off, indeclinable"
+   ]
+  },
+  {
+   "claim": "συνάδελφος serves both genders",
+   "source": "lex-συνάδελφος",
+   "quote": "συνάδελφος ο [sináδelfos] Ο20α θηλ. συνάδελφος",
+   "in": [
+    "**ο συνάδελφος / η συνάδελφος**: same form, different article"
+   ]
+  },
+  {
+   "claim": "διευθυντής / διευθύντρια",
+   "source": "lex-διευθυντής",
+   "quote": "διευθυντής ο [δiefθindís] Ο7 θηλ. διευθύντρια",
+   "in": [
+    "ο **διευθυντής**, η **διευθύντρια**"
+   ]
+  },
+  {
+   "claim": "δίδακτρα is plural",
+   "source": "lex-δίδακτρα",
+   "quote": "δίδακτρα τα [δíδaktra]",
+   "in": [
+    "**τα δίδακτρα** is plural"
+   ]
+  },
+  {
+   "claim": "whoever finds the coin is lucky",
+   "source": "lex-βασιλόπιτα",
+   "quote": "μέσα στο ζυμάρι τοποθετείται κάποιο νόμισμα και θεωρείται τυχερός, όποιος το βρει",
+   "in": [
+    "whoever finds the coin is lucky for the year",
+    "the coin brings luck to whoever finds it"
+   ]
+  },
+  {
+   "claim": "κάλαντα are carols sung door to door",
+   "source": "lex-κάλαντα",
+   "quote": "λαϊκά τραγούδια που ψάλλουν συνήθ. τα παιδιά, γυρίζοντας από σπίτι σε σπίτι",
+   "in": [
+    "carols that children sing from house to house",
+    "Κάλαντα are carols sung door to door"
+   ]
+  },
+  {
+   "claim": "A2 post office: parcel, ordinary, registered or urgent letter",
+   "source": "syllabus-a2",
+   "quote": "ταχυδρομείο (να στέλνει ένα δέμα, ένα γράμμα απλό, συστημένο ή επείγον)",
+   "in": [
+    "sending a parcel or a registered or urgent letter"
+   ]
+  },
+  {
+   "claim": "A2 bank: open/close account, deposits, withdrawals",
+   "source": "syllabus-a2",
+   "quote": "τράπεζες (να ανοίγει και να κλείνει λογαριασμό, να κάνει καταθέσεις και αναλήψεις)",
+   "in": [
+    "opening an account, making deposits and withdrawals"
+   ]
+  },
+  {
+   "claim": "A2 travel: book a seat, one-way or return ticket",
+   "source": "syllabus-a2",
+   "quote": "να κλείνει θέση, να βγάζει εισιτήριο απλό ή με επιστροφή",
+   "in": [
+    "buy one-way or return tickets"
+   ]
+  },
+  {
+   "claim": "A2 customs: declare luggage",
+   "source": "syllabus-a2",
+   "quote": "τελωνείο (να δηλώνει το περιεχόμενο των αποσκευών του)",
+   "in": [
+    "declare your luggage at customs"
+   ]
+  },
+  {
+   "claim": "A2 travel: petrol stations",
+   "source": "syllabus-a2",
+   "quote": "να συναλλάσσεται με τα πρατήρια καυσίμων",
+   "in": [
+    "deal with a petrol station"
+   ]
+  },
+  {
+   "claim": "A2 education: registrations, fees, exams",
+   "source": "syllabus-a2",
+   "quote": "(εγγραφές, δίδακτρα, εξετάσεις κτλ.)",
+   "in": [
+    "registrations, fees, exams"
+   ]
+  },
+  {
+   "claim": "A2 reading: guess unknown words from context",
+   "source": "syllabus-a2",
+   "quote": "να συμπεραίνει το πιθανό νόημα των άγνωστων λέξεων",
+   "in": [
+    "guess unknown words from context"
+   ]
+  },
+  {
+   "claim": "A2 social: invitations accepted or refused, wishes",
+   "source": "syllabus-a2",
+   "quote": "να δίνει ευχές ανάλογα με την περίσταση, να δέχεται και να κάνει προσκλήσεις ή να αρνείται με τον κατάλληλο τρόπο",
+   "in": [
+    "make, accept and politely refuse invitations, give the right wish for the occasion"
+   ]
+  },
+  {
+   "claim": "A2 health: explain to the doctor, ask the pharmacist",
+   "source": "syllabus-a2",
+   "quote": "να εξηγεί στο γιατρό ποιο είναι το πρόβλημα της υγείας του",
+   "in": [
+    "you must explain to a doctor what's wrong"
+   ]
+  },
+  {
+   "claim": "A2 phonetics: apocope φέρ' το",
+   "source": "syllabus-a2",
+   "quote": "αποκοπή (φέρ' το)",
+   "in": [
+    "Φέρ' **το**!"
+   ]
+  }
+ ]
+}
