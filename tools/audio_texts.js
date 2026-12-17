@@ -40,7 +40,7 @@ for (const q of Q) {  // questions: tappable spans, the Listen text, the answer 
   spans(`<p>${esc(q.e)}</p>`);
 }
 
-if (!check) { console.log(JSON.stringify(out, null, 1)); process.exit(0); }
+if (!check) { process.stdout.write(JSON.stringify(out, null, 1) + "\n", () => process.exit(0)); return; }
 const audioDir = path.resolve(dir, C.speech.audio || "audio");
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(audioDir, f), "utf8")); } catch (e) { return d; } };
 const have = new Set(readJson("index.json", [])), unvoiced = readJson("unvoiced.json", {});

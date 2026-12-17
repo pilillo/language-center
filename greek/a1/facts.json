@@ -50,7 +50,12 @@
   "lex-περίπτερο": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%B5%CF%81%CE%AF%CF%80%CF%84%CE%B5%CF%81%CE%BF&dq=",
   "lex-καφές": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%B1%CF%86%CE%AD%CF%82&dq=",
   "lex-κρασί": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CF%81%CE%B1%CF%83%CE%AF&dq=",
-  "lex-χιονίζει": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%87%CE%B9%CE%BF%CE%BD%CE%AF%CE%B6%CE%B5%CE%B9&dq="
+  "lex-χιονίζει": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%87%CE%B9%CE%BF%CE%BD%CE%AF%CE%B6%CE%B5%CE%B9&dq=",
+  "lex-θάλασσα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B8%CE%AC%CE%BB%CE%B1%CF%83%CF%83%CE%B1&dq=",
+  "lex-δρόμος": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B4%CF%81%CF%8C%CE%BC%CE%BF%CF%82&dq=",
+  "lex-τζάκι": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%84%CE%B6%CE%AC%CE%BA%CE%B9&dq=",
+  "lex-κοντά": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%BF%CE%BD%CF%84%CE%AC&dq=",
+  "lex-υπνοδωμάτιο": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%85%CF%80%CE%BD%CE%BF%CE%B4%CF%89%CE%BC%CE%AC%CF%84%CE%B9%CE%BF&dq="
  },
  "facts": [
   {
@@ -467,6 +472,54 @@
    "quote": "χιονίζει [ x onízi] Ρ2 .1α μππ. χιονισμένος : 1. πέφτει χιόνι",
    "in": [
     "*Χιονίζει.* (It snows.)"
+   ]
+  },
+  {
+   "claim": "θάλασσα is feminine",
+   "source": "lex-θάλασσα",
+   "quote": "θάλασσα η [θálasa]",
+   "in": [
+    "are mostly feminine: η θάλασσα"
+   ]
+  },
+  {
+   "claim": "δρόμος is masculine",
+   "source": "lex-δρόμος",
+   "quote": "δρόμος ο [δrómos]",
+   "in": [
+    "plural in -οι: οι δρόμοι"
+   ]
+  },
+  {
+   "claim": "τζάκι is pronounced dzáki",
+   "source": "lex-τζάκι",
+   "quote": "τζάκι το [dzá",
+   "in": [
+    "τζάκι [dzáki]"
+   ]
+  },
+  {
+   "claim": "κοντά is pronounced kondá",
+   "source": "lex-κοντά",
+   "quote": "κοντά [kondá]",
+   "in": [
+    "κοντά [kondá]"
+   ]
+  },
+  {
+   "claim": "a περίπτερο is a street kiosk selling everyday items",
+   "source": "lex-περίπτερο",
+   "quote": "μικρό οίκημα στο πεζοδρόμιο οδού ή πλατείας που λειτουργεί ως κατάστημα",
+   "in": [
+    "The περίπτερο is the street kiosk"
+   ]
+  },
+  {
+   "claim": "υπνοδωμάτιο is the bedroom",
+   "source": "lex-υπνοδωμάτιο",
+   "quote": "το δωμάτιο του σπιτιού που προορίζεται αποκλειστικά για ύπνο",
+   "in": [
+    "το υπνοδωμάτιο is the bedroom"
    ]
   },
   {

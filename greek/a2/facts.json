@@ -38,7 +38,13 @@
   "lex-διευθυντής": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B4%CE%B9%CE%B5%CF%85%CE%B8%CF%85%CE%BD%CF%84%CE%AE%CF%82&dq=",
   "lex-δίδακτρα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B4%CE%AF%CE%B4%CE%B1%CE%BA%CF%84%CF%81%CE%B1&dq=",
   "lex-βασιλόπιτα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B2%CE%B1%CF%83%CE%B9%CE%BB%CF%8C%CF%80%CE%B9%CF%84%CE%B1&dq=",
-  "lex-κάλαντα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%AC%CE%BB%CE%B1%CE%BD%CF%84%CE%B1&dq="
+  "lex-κάλαντα": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%AC%CE%BB%CE%B1%CE%BD%CF%84%CE%B1&dq=",
+  "lex-νοσοκομείο": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BD%CE%BF%CF%83%CE%BF%CE%BA%CE%BF%CE%BC%CE%B5%CE%AF%CE%BF&dq=",
+  "lex-συλλυπητήρια": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%85%CE%BB%CE%BB%CF%85%CF%80%CE%B7%CF%84%CE%AE%CF%81%CE%B9%CE%B1&dq=",
+  "lex-γείτσες": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B3%CE%B5%CE%AF%CF%84%CF%83%CE%B5%CF%82&dq=",
+  "lex-προϋπηρεσία": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CF%81%CE%BF%CF%8B%CF%80%CE%B7%CF%81%CE%B5%CF%83%CE%AF%CE%B1&dq=",
+  "lex-πυρετός": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CF%85%CF%81%CE%B5%CF%84%CF%8C%CF%82&dq=",
+  "lex-γραμματόσημο": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B1%CF%84%CF%8C%CF%83%CE%B7%CE%BC%CE%BF&dq="
  },
  "facts": [
   {
@@ -369,6 +375,54 @@
    "in": [
     "carols that children sing from house to house",
     "Κάλαντα are carols sung door to door"
+   ]
+  },
+  {
+   "claim": "νοσοκομείο is a hospital",
+   "source": "lex-νοσοκομείο",
+   "quote": "δημόσιο ίδρυμα όπου νοσηλεύονται οι άρρωστοι",
+   "in": [
+    "το νοσοκομείο is the hospital"
+   ]
+  },
+  {
+   "claim": "συλλυπητήρια expresses condolences",
+   "source": "lex-συλλυπητήρια",
+   "quote": "για κτ. με το οποίο συλλυπούμαστε κπ.",
+   "in": [
+    "Συλλυπητήρια = condolences"
+   ]
+  },
+  {
+   "claim": "γείτσες is said to someone who sneezes",
+   "source": "lex-γείτσες",
+   "quote": "ευχή σε κπ. που φταρνίζεται",
+   "in": [
+    "Γείτσες (health!) after a sneeze"
+   ]
+  },
+  {
+   "claim": "προϋπηρεσία is previous work experience",
+   "source": "lex-προϋπηρεσία",
+   "quote": "προηγούμενη υπηρεσία (εργασία)",
+   "in": [
+    "η προϋπηρεσία = previous work experience"
+   ]
+  },
+  {
+   "claim": "πυρετός is fever",
+   "source": "lex-πυρετός",
+   "quote": "μη φυσιολογική άνοδο της θερμοκρασίας του σώματος",
+   "in": [
+    "ο πυρετός = fever"
+   ]
+  },
+  {
+   "claim": "γραμματόσημο is a postage stamp",
+   "source": "lex-γραμματόσημο",
+   "quote": "κολλούν στο αντικείμενο (γράμμα, δέμα κτλ.) που πρόκειται να ταχυδρομηθεί",
+   "in": [
+    "το γραμματόσημο is a stamp"
    ]
   },
   {
