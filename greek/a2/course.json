@@ -2,7 +2,7 @@
  "title": "Greek A2 sprint trainer",
  "description": "Reach CEFR level A2 in Modern Greek: past and future tenses, pronouns, comparisons and everyday situations (services, travel, health, work, invitations) in short lessons, 10-question sprints with explanations, spaced review and a timed level check modelled on the A2 reading paper.",
  "storage_key": "greek-a2-v1",
- "speech": {"lang": "el-GR", "label": "Greek", "chars": "\u0370-\u03FF\u1F00-\u1FFF", "audio": "../audio/"},
+ "speech": {"lang": "el-GR", "label": "Greek", "chars": "\u0370-\u03FF\u1F00-\u1FFF"},
  "exam": {
   "questions": 30,
   "minutes": 30,

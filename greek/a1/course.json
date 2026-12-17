@@ -2,7 +2,7 @@
  "title": "Greek A1 sprint trainer",
  "description": "Learn Modern Greek from zero to CEFR level A1: the alphabet, sounds, first grammar and everyday situations in short lessons, 10-question sprints with explanations, spaced review and a timed level check modelled on the A1 reading paper.",
  "storage_key": "greek-a1-v1",
- "speech": {"lang": "el-GR", "label": "Greek", "chars": "\u0370-\u03FF\u1F00-\u1FFF", "audio": "../audio/"},
+ "speech": {"lang": "el-GR", "label": "Greek", "chars": "\u0370-\u03FF\u1F00-\u1FFF"},
  "exam": {
   "questions": 30,
   "minutes": 30,

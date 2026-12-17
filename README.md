@@ -40,30 +40,24 @@ rewording resets learners' progress on it. Fix options and explanations freely.
 Courses with a `"speech"` setting in `course.json` get pronunciation:
 
 ```json
-"speech": {"lang": "el-GR", "label": "Greek", "chars": "\u0370-\u03FF\u1F00-\u1FFF", "audio": "../audio/"}
+"speech": {"lang": "el-GR", "label": "Greek", "chars": "\u0370-\u03FF\u1F00-\u1FFF"}
 ```
 
 - Tap any Greek phrase in lessons, cheat sheets and explanations; 🔊 Listen / the L key on questions;
   🔊 Hear the answer after answering; a listening mode that hides the question until you've heard it; a slow setting.
-- **Recorded audio** (`speech.audio`): one mp3 per phrase, shared by all levels of a language
-  (`greek/audio/`), generated offline with [Piper](https://github.com/rhasspy/piper) and the CC0-trained
-  `el_GR-rapunzelina-low` voice. It plays on every device, with no Greek voice needed.
-- **Not every phrase has a recording.** This small voice "babbles" on some very short input (single letters,
-  some one-word items), so each result is checked for a plausible length and rejected otherwise
-  (`greek/audio/unvoiced.json`, about 14%). Those phrases use the **device voice** (Web Speech API) instead.
-- **Nobody has listened to every file.** Open `greek/audio/review.html` (served with the site) to audition
-  phrases, shortest first, flag any that sound wrong, and copy the list.
-- Files are named by a hash of the exact phrase text, so editing a lesson or question means regenerating
-  (only new phrases are done):
+- Speech comes from the **device's own Greek voice** (Web Speech API): Melina on Mac/iPhone, Google's Greek
+  voice on Android and Chrome, Microsoft's on Edge/Windows. Without one, the audio controls are hidden and a
+  note explains how to install a voice.
+- **Recorded audio is supported but off.** Adding `"audio": "../audio/"` makes the app play
+  `<folder>/<key>.mp3` for each phrase listed in `<folder>/index.json`, falling back to the device voice.
+  `tools/make_audio.py` generates such a folder with [Piper](https://github.com/rhasspy/piper); the only Greek
+  Piper voice (`el_GR-rapunzelina-low`) turned out to be **unintelligible** (a speech recognizer heard
+  «Καλή μέτα» for καλημέρα and «Θεία» for αύριο), so those recordings were removed. Before publishing any
+  recordings again, transcribe every file with a speech recognizer (e.g. Whisper) and keep only exact matches:
+  a check on length alone let these through.
 
-```bash
-python3 -m venv /tmp/tts && /tmp/tts/bin/pip install piper-tts lameenc
-# voice model + .json: https://huggingface.co/rhasspy/piper-voices (el/el_GR/rapunzelina/low); download can need resuming
-NODE_PATH=/tmp/t/node_modules /tmp/tts/bin/python tools/make_audio.py greek/a1 --voice el.onnx
-NODE_PATH=/tmp/t/node_modules node tools/audio_texts.js greek/a1 --check   # lists phrases never generated
-```
-
-`tools/audio_test.js` checks all of this with fake voices and a fake audio player; `check_all.sh` also fails if a phrase was never generated (changed text).
+`tools/audio_test.js` checks the audio features with fake voices and a fake audio player (the recorded-audio
+part runs only when `speech.audio` is set); `audio_texts.js --check` lists phrases without a recording.
 
 ## Adding a level or a language
 

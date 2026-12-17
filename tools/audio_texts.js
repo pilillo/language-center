@@ -41,7 +41,8 @@ for (const q of Q) {  // questions: tappable spans, the Listen text, the answer 
 }
 
 if (!check) { process.stdout.write(JSON.stringify(out, null, 1) + "\n", () => process.exit(0)); return; }
-const audioDir = path.resolve(dir, C.speech.audio || "audio");
+if (!C.speech.audio) { console.log("no recorded audio (speech.audio not set): nothing to check"); process.exit(0); }
+const audioDir = path.resolve(dir, C.speech.audio);
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(audioDir, f), "utf8")); } catch (e) { return d; } };
 const have = new Set(readJson("index.json", [])), unvoiced = readJson("unvoiced.json", {});
 const rec = k => have.has(k) && fs.existsSync(path.join(audioDir, k + ".mp3"));

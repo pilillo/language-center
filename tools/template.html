@@ -321,7 +321,7 @@ const SP=(()=>{const c=C.speech;if(!c)return null;
         sp.appendChild(r.extractContents());r.insertNode(sp)}}};
   return{say,pick,wrap,clean,key,ok:()=>!!voice||files.size>0,label:c.label||"foreign-language"}})();
 (()=>{const o=$("sayOff");if(!o||!C.speech)return;const lb=esc(C.speech.label||"this language");
-  o.innerHTML=`<p>No ${lb} audio is available here: this device has no ${lb} voice and the recordings did not load, so audio is off.</p><p class="hint">To turn it on: use <b>Edge</b> or <b>Safari</b>, which include one; on Windows, Settings › Time &amp; language › Speech › Add voices › ${lb}; on Android, Settings › Text-to-speech › Google › install voice data › ${lb}. Then reload this page.</p>`})();
+  o.innerHTML=`<p>No ${lb} audio is available here: this device has no ${lb} voice${C.speech.audio?" and the recordings did not load":""}, so audio is off.</p><p class="hint">To turn it on: use <b>Edge</b> or <b>Safari</b>, which include one; on Windows, Settings › Time &amp; language › Speech › Add voices › ${lb}; on Android, Settings › Text-to-speech › Google › install voice data › ${lb}. Then reload this page.</p>`})();
 const sayQ=()=>{if(!SP||!S||S.over||S.i>=S.qs.length)return;const r=SP.pick(S.qs[S.i].q);if(r.length)SP.say(r.join(". "))};
 const sayA=()=>{if(!SP||!S||S.i>=S.qs.length)return;const q=S.qs[S.i],r=q.o.slice(0,q.k).flatMap(SP.pick);if(r.length)SP.say(r.join(". "))};
 window.TRAINER={SP,Q,qhtml,esc,get st(){return st}};  /* hook for tools/audio_texts.js and the tests */
