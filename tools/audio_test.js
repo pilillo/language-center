@@ -108,7 +108,26 @@ function mk(hash, voices) {
   q.dom.window.eval("start()");
   const st = q.$("#bSay") && q.dom.window.getComputedStyle(q.$(".saybar")).display;
   ok(!q.$("#bSay") || st === "none", "Listen button visible without a voice");
-  console.log("without a voice: audio hidden");
+  ok(q.dom.window.getComputedStyle(q.$("#sayOff")).display !== "none" && /No .* voice/.test(q.$("#sayOff").textContent), "no help note when the voice is missing");
+  ok(q.dom.window.getComputedStyle(q.$(".say-on")).display === "none", "audio settings shown without a voice");
+  console.log("without a voice: audio hidden, help note shown");
+
+  // 5. Voices that only appear later (Safari/iOS, first load in Chrome) are picked up by polling.
+  const late = [];
+  const r = mk("practice", late); await sleep(100);
+  ok(!r.dom.window.document.body.classList.contains("can-say"), "audio on before any voice exists");
+  late.push({ lang: lang.replace("-", "_"), name: "Late" }); await sleep(700);
+  ok(r.dom.window.document.body.classList.contains("can-say"), "a voice that appeared later was not picked up");
+  console.log("late voices: picked up");
+
+  // 6. Tapping while speech is already playing: cancel, then speak after a short delay (Chrome drops it otherwise).
+  const t = mk("learn-" + L[0].id, voice); await sleep(150);
+  const sp = t.dom.window.speechSynthesis; let cancelled = 0; sp.cancel = () => cancelled++; sp.speaking = true;
+  const sx = t.$$("#lessonBody .say"); sx[0].click();
+  ok(cancelled === 1 && t.spoken.length === 0, "busy speech was not cancelled first");
+  await sleep(120); ok(t.spoken.length === 1, "speech after cancel was never started");
+  sp.speaking = false; sx[1].click(); ok(t.spoken.length === 2 && cancelled === 1, "idle speech should start at once without cancel");
+  console.log("busy/idle speech: ok");
 
   console.log(fails.length ? `${fails.length} problems.` : "All audio checks passed.");
   process.exit(fails.length ? 1 : 0);

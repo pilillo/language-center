@@ -160,8 +160,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .dia .f{fill:var(--ink)}
 .dia .ln{stroke:var(--ink);stroke-width:1.5;fill:none}
 /* audio (opt-in with course.json "speech"; hidden when the device has no voice for the language) */
-.sayhint,.saybox,.saybar{display:none}
-.can-say .sayhint,.can-say .saybox{display:block}
+.sayhint,.saybox,.saybar,.say-on{display:none}
+.has-speech .saybox,.can-say .sayhint,.can-say .say-on{display:block}
+.can-say .say-off{display:none}
+.say-off{color:var(--mute)}
+.say-off p{margin:0 0 6px}
 .can-say .saybar{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px}
 .saybar .btn{min-height:40px;padding:6px 14px;font-size:15px}
 .can-say .say{cursor:pointer;border-bottom:1.5px dotted var(--mute);border-radius:2px}
@@ -199,9 +202,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     </div>
     <div class="saybox" id="saybox">
       <h3>🔊 Audio</h3>
-      <label><input type="checkbox" id="cListen"> Listening mode: hear each question before you can read it</label>
-      <label><input type="checkbox" id="cSlow"> Slow voice</label>
-      <p class="hint" id="sayNote">Uses your device's built-in voice. Press L to hear a question again.</p>
+      <div class="say-on">
+        <label><input type="checkbox" id="cListen"> Listening mode: hear each question before you can read it</label>
+        <label><input type="checkbox" id="cSlow"> Slow voice</label>
+        <p class="hint">Uses your device's built-in voice. Press L to hear a question again.</p>
+      </div>
+      <div class="say-off" id="sayOff"></div>
     </div>
     <div class="how">
       <h3>How questions are picked</h3>
@@ -259,6 +265,7 @@ const due=()=>{const t=today();return Q.filter(q=>st.b[q.id]&&st.b[q.id][1]<=t)}
 const focus=on=>document.body.classList.toggle("focus",on);
 /* Audio: course.json "speech": {"lang": "el-GR", "label": "Greek", "chars": "Ͱ-Ͽ"}.
    Runs of text in that script become tap-to-hear spans; reads them with the device's own voice (Web Speech API). */
+if(C.speech)document.body.classList.add("has-speech");
 const SP=(()=>{const c=C.speech;if(!c||typeof speechSynthesis==="undefined"||typeof SpeechSynthesisUtterance==="undefined")return null;
   const ch=c.chars||"\\u0370-\\u03FF\\u1F00-\\u1FFF",one=new RegExp("["+ch+"]");
   const runs=()=>new RegExp("["+ch+"](?:["+ch+" \\t\\u00a0_,.·;:!?'’΄«»()\\-–/0-9]*["+ch+"])?[;?!.]?","g");
@@ -267,12 +274,18 @@ const SP=(()=>{const c=C.speech;if(!c||typeof speechSynthesis==="undefined"||typ
     voice=vs.find(v=>norm(v)===p&&v.localService)||vs.find(v=>norm(v)===p)||vs.find(v=>norm(v).split("-")[0]===b)||null;
     document.body.classList.toggle("can-say",!!voice)};
   pickV();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",pickV);else speechSynthesis.onvoiceschanged=pickV;
+  let polls=0;const poll=setInterval(()=>{if(voice||++polls>20)return clearInterval(poll);pickV()},250);  /* Safari/iOS: voices appear late, no event */
+  const live=[];  /* Chrome drops utterances that get garbage-collected mid-speech */
   const clean=t=>t.replace(/_+/g," … ").replace(/\s+/g," ").trim();
-  const say=(t,el)=>{if(!voice||!t)return;speechSynthesis.cancel();
+  const say=(t,el)=>{if(!voice||!t)return;
     const u=new SpeechSynthesisUtterance(clean(t));u.voice=voice;u.lang=voice.lang;u.rate=st.slow?.65:.9;
     for(const x of document.querySelectorAll(".say.on"))x.classList.remove("on");
-    if(el){el.classList.add("on");u.onend=u.onerror=()=>el.classList.remove("on")}
-    speechSynthesis.speak(u)};
+    const done=()=>{if(el)el.classList.remove("on");const i=live.indexOf(u);if(i>=0)live.splice(i,1)};
+    if(el)el.classList.add("on");u.onend=u.onerror=done;live.push(u);if(live.length>5)live.shift();
+    const busy=speechSynthesis.speaking||speechSynthesis.pending;
+    if(busy)speechSynthesis.cancel();if(speechSynthesis.paused)speechSynthesis.resume();
+    /* speak() straight after cancel() is silently dropped by Chrome; without a delay iOS keeps the tap's permission */
+    if(busy)setTimeout(()=>speechSynthesis.speak(u),60);else speechSynthesis.speak(u)};
   const pick=t=>String(t).match(runs())||[];
   const wrap=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("svg,.say,script,style,button")?NodeFilter.FILTER_REJECT:one.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
     const ns=[];while(w.nextNode())ns.push(w.currentNode);
@@ -281,6 +294,8 @@ const SP=(()=>{const c=C.speech;if(!c||typeof speechSynthesis==="undefined"||typ
         s.className="say";s.tabIndex=0;s.setAttribute("role","button");s.title="Listen";s.textContent=m[0];f.append(s);i=m.index+m[0].length}
       if(i<t.length)f.append(t.slice(i));n.replaceWith(f)}};
   return{say,pick,wrap,ok:()=>!!voice,label:c.label||"foreign-language"}})();
+(()=>{const o=$("sayOff");if(!o||!C.speech)return;const lb=esc(C.speech.label||"this language");
+  o.innerHTML=`<p>No ${lb} voice found on this device, so audio is off.</p><p class="hint">To turn it on: use <b>Edge</b> or <b>Safari</b>, which include one; on Windows, Settings › Time &amp; language › Speech › Add voices › ${lb}; on Android, Settings › Text-to-speech › Google › install voice data › ${lb}. Then reload this page.</p>`})();
 const sayQ=()=>{if(!SP||!S||S.over||S.i>=S.qs.length)return;const r=SP.pick(S.qs[S.i].q);if(r.length)SP.say(r.join(". "))};
 const sayA=()=>{if(!SP||!S||S.i>=S.qs.length)return;const q=S.qs[S.i],r=q.o.slice(0,q.k).flatMap(SP.pick);if(r.length)SP.say(r.join(". "))};
 const clock=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
@@ -539,7 +554,7 @@ if(SP){
   document.addEventListener("keydown",e=>{const s=e.target;if((e.key==="Enter"||e.key===" ")&&s.classList&&s.classList.contains("say")){e.preventDefault();e.stopPropagation();SP.say(s.textContent,s)}},true);
   $("cListen").addEventListener("change",e=>{st.listen=e.target.checked;save();if(S&&!S.over)renderQ()});
   $("cSlow").addEventListener("change",e=>{st.slow=e.target.checked;save()});
-}else $("saybox").remove();
+}
 $("mastery").addEventListener("click",e=>{const b=e.target.closest(".mrow");if(b)start(b.dataset.t)});
 $("bSprint").addEventListener("click",()=>start());
 $("bMiss").addEventListener("click",()=>start(null,true));
