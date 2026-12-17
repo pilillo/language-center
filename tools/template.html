@@ -266,38 +266,65 @@ const focus=on=>document.body.classList.toggle("focus",on);
 /* Audio: course.json "speech": {"lang": "el-GR", "label": "Greek", "chars": "Ͱ-Ͽ"}.
    Runs of text in that script become tap-to-hear spans; reads them with the device's own voice (Web Speech API). */
 if(C.speech)document.body.classList.add("has-speech");
-const SP=(()=>{const c=C.speech;if(!c||typeof speechSynthesis==="undefined"||typeof SpeechSynthesisUtterance==="undefined")return null;
+const SP=(()=>{const c=C.speech;if(!c)return null;
+  const ss=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined";
   const ch=c.chars||"\\u0370-\\u03FF\\u1F00-\\u1FFF",one=new RegExp("["+ch+"]");
-  const runs=()=>new RegExp("["+ch+"](?:["+ch+" \\t\\u00a0_,.·;:!?'’΄«»()\\-–/0-9]*["+ch+"])?[;?!.]?","g");
-  let voice=null;const norm=v=>(v.lang||"").toLowerCase().replace("_","-");
-  const pickV=()=>{const vs=speechSynthesis.getVoices()||[],p=c.lang.toLowerCase(),b=p.split("-")[0];
-    voice=vs.find(v=>norm(v)===p&&v.localService)||vs.find(v=>norm(v)===p)||vs.find(v=>norm(v).split("-")[0]===b)||null;
-    document.body.classList.toggle("can-say",!!voice)};
-  pickV();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",pickV);else speechSynthesis.onvoiceschanged=pickV;
-  let polls=0;const poll=setInterval(()=>{if(voice||++polls>20)return clearInterval(poll);pickV()},250);  /* Safari/iOS: voices appear late, no event */
+  const runs=()=>new RegExp("["+ch+"](?:["+ch+" \\t\\u00a0_,.:'’΄«»()\\-–/0-9]*["+ch+"])?[;?!.]?","g");
+  let voice=null,files=new Set(),au=null;const norm=v=>(v.lang||"").toLowerCase().replace("_","-");
+  const upd=()=>document.body.classList.toggle("can-say",!!voice||files.size>0);
+  const pickV=()=>{if(!ss)return;const vs=speechSynthesis.getVoices()||[],p=c.lang.toLowerCase(),b=p.split("-")[0];
+    voice=vs.find(v=>norm(v)===p&&v.localService)||vs.find(v=>norm(v)===p)||vs.find(v=>norm(v).split("-")[0]===b)||null;upd()};
+  if(ss){pickV();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",pickV);else speechSynthesis.onvoiceschanged=pickV;
+    let polls=0;const poll=setInterval(()=>{if(voice||++polls>20)return clearInterval(poll);pickV()},250)}  /* Safari/iOS: voices appear late, no event */
+  /* Recorded audio: course.json speech.audio = folder with index.json (list of keys) and <key>.mp3, one file per phrase,
+     made by tools/make_audio.py. Used first; the device voice covers anything without a file. */
+  const base=c.audio||"";
+  if(base)fetch(base+"index.json").then(r=>r.ok?r.json():[]).then(j=>{files=new Set(j);upd()}).catch(()=>{});
   const live=[];  /* Chrome drops utterances that get garbage-collected mid-speech */
   const clean=t=>t.replace(/_+/g," … ").replace(/\s+/g," ").trim();
-  const say=(t,el)=>{if(!voice||!t)return;
-    const u=new SpeechSynthesisUtterance(clean(t));u.voice=voice;u.lang=voice.lang;u.rate=st.slow?.65:.9;
+  const key=t=>hash(t)+hash([...t].reverse().join(""));
+  const speak=(t,done,wait)=>{if(!voice)return done();
+    const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=st.slow?.65:.9;
+    u.onend=u.onerror=()=>{const i=live.indexOf(u);if(i>=0)live.splice(i,1);done()};live.push(u);if(live.length>5)live.shift();
+    if(speechSynthesis.paused)speechSynthesis.resume();
+    /* speak() straight after cancel() is silently dropped by Chrome, so wait a moment if we just cancelled */
+    if(wait)setTimeout(()=>speechSynthesis.speak(u),60);else speechSynthesis.speak(u)};
+  const say=(raw,el)=>{const t=clean(raw||"");if(!t)return;const k=key(t),file=files.has(k);if(!file&&!voice)return;
+    if(au){au.pause();au=null}
+    const busy=ss&&(speechSynthesis.speaking||speechSynthesis.pending);if(busy)speechSynthesis.cancel();
     for(const x of document.querySelectorAll(".say.on"))x.classList.remove("on");
-    const done=()=>{if(el)el.classList.remove("on");const i=live.indexOf(u);if(i>=0)live.splice(i,1)};
-    if(el)el.classList.add("on");u.onend=u.onerror=done;live.push(u);if(live.length>5)live.shift();
-    const busy=speechSynthesis.speaking||speechSynthesis.pending;
-    if(busy)speechSynthesis.cancel();if(speechSynthesis.paused)speechSynthesis.resume();
-    /* speak() straight after cancel() is silently dropped by Chrome; without a delay iOS keeps the tap's permission */
-    if(busy)setTimeout(()=>speechSynthesis.speak(u),60);else speechSynthesis.speak(u)};
+    if(el)el.classList.add("on");const done=()=>{if(el)el.classList.remove("on")};
+    if(file){const a=au=new Audio(base+k+".mp3");a.defaultPlaybackRate=a.playbackRate=st.slow?.75:1;
+      a.onended=()=>{if(au===a)au=null;done()};
+      a.onerror=()=>{if(au===a)au=null;speak(t,done,false)};
+      const p=a.play();if(p&&p.catch)p.catch(()=>{if(au===a)au=null;speak(t,done,false)})}
+    else speak(t,done,busy)};
   const pick=t=>String(t).match(runs())||[];
-  const wrap=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("svg,.say,script,style,button")?NodeFilter.FILTER_REJECT:one.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
-    const ns=[];while(w.nextNode())ns.push(w.currentNode);
-    for(const n of ns){const t=n.nodeValue,f=document.createDocumentFragment();let i=0;
-      for(const m of t.matchAll(runs())){if(m.index>i)f.append(t.slice(i,m.index));const s=document.createElement("span");
-        s.className="say";s.tabIndex=0;s.setAttribute("role","button");s.title="Listen";s.textContent=m[0];f.append(s);i=m.index+m[0].length}
-      if(i<t.length)f.append(t.slice(i));n.replaceWith(f)}};
-  return{say,pick,wrap,ok:()=>!!voice,label:c.label||"foreign-language"}})();
+  const BLOCK=/^(P|LI|TD|TH|H[1-6]|DT|DD|BLOCKQUOTE|PRE|DIV|SECTION|ARTICLE|UL|OL|TABLE|TR|SUMMARY|BODY)$/,
+    skip=n=>n.parentElement.closest("svg,a,.say,script,style,button");
+  const blockOf=n=>{let e=n.parentElement;while(e&&!BLOCK.test(e.tagName))e=e.parentElement;return e};
+  /* Wrap each run of text in the course's script in a tap-to-hear span. A run may cross inline markup
+     (σπιτ<b>ιού</b> is one word), so text is grouped per block and spans are cut out with ranges. */
+  const wrap=root=>{if(!root)return;
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),segs=[];let cur=null,blk=null;
+    while(tw.nextNode()){const n=tw.currentNode;
+      if(skip(n)){cur=null;continue}
+      const b=blockOf(n);if(!cur||b!==blk){cur=[];blk=b;segs.push(cur)}cur.push(n)}
+    for(const nodes of segs){
+      const all=nodes.map(n=>n.nodeValue).join("");if(!one.test(all))continue;
+      const cum=[0];for(const n of nodes)cum.push(cum[cum.length-1]+n.nodeValue.length);
+      const at=(pos,isEnd)=>{for(let i=0;i<nodes.length;i++)if(isEnd?(pos>cum[i]&&pos<=cum[i+1]):(pos>=cum[i]&&pos<cum[i+1]))return[nodes[i],pos-cum[i]];return null};
+      const ms=[...all.matchAll(runs())];
+      for(let j=ms.length-1;j>=0;j--){const m=ms[j],a=at(m.index,false),z=at(m.index+m[0].length,true);if(!a||!z)continue;
+        const r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(z[0],z[1]);
+        const sp=document.createElement("span");sp.className="say";sp.tabIndex=0;sp.setAttribute("role","button");sp.title="Listen";
+        sp.appendChild(r.extractContents());r.insertNode(sp)}}};
+  return{say,pick,wrap,clean,key,ok:()=>!!voice||files.size>0,label:c.label||"foreign-language"}})();
 (()=>{const o=$("sayOff");if(!o||!C.speech)return;const lb=esc(C.speech.label||"this language");
-  o.innerHTML=`<p>No ${lb} voice found on this device, so audio is off.</p><p class="hint">To turn it on: use <b>Edge</b> or <b>Safari</b>, which include one; on Windows, Settings › Time &amp; language › Speech › Add voices › ${lb}; on Android, Settings › Text-to-speech › Google › install voice data › ${lb}. Then reload this page.</p>`})();
+  o.innerHTML=`<p>No ${lb} audio is available here: this device has no ${lb} voice and the recordings did not load, so audio is off.</p><p class="hint">To turn it on: use <b>Edge</b> or <b>Safari</b>, which include one; on Windows, Settings › Time &amp; language › Speech › Add voices › ${lb}; on Android, Settings › Text-to-speech › Google › install voice data › ${lb}. Then reload this page.</p>`})();
 const sayQ=()=>{if(!SP||!S||S.over||S.i>=S.qs.length)return;const r=SP.pick(S.qs[S.i].q);if(r.length)SP.say(r.join(". "))};
 const sayA=()=>{if(!SP||!S||S.i>=S.qs.length)return;const q=S.qs[S.i],r=q.o.slice(0,q.k).flatMap(SP.pick);if(r.length)SP.say(r.join(". "))};
+window.TRAINER={SP,Q,qhtml,esc,get st(){return st}};  /* hook for tools/audio_texts.js and the tests */
 const clock=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
 let S=null,timer=null,L=[],LERR=false;const MD={};
 function pick(n,topic,dueOnly){

@@ -11,6 +11,6 @@ for c in */*/course.json; do
   d=$(dirname "$c"); echo "== $d"
   if [ "${1:-}" != "--no-facts" ]; then python3 tools/check_facts.py "$d" ${1:-} | tail -1 || status=1; fi
   python3 tools/build.py "$d" --template tools/template.html || status=1
-  if [ -n "${NODE_PATH:-}" ]; then node tools/smoke_test.js "$d" | tail -1 || status=1; node tools/audio_test.js "$d" | tail -1 || status=1; fi
+  if [ -n "${NODE_PATH:-}" ]; then node tools/smoke_test.js "$d" | tail -1 || status=1; node tools/audio_test.js "$d" | tail -1 || status=1; node tools/audio_texts.js "$d" --check | head -8 || status=1; fi
 done
 exit $status

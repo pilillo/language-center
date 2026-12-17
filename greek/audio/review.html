@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio review</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f0f0ec);--mute:light-dark(#585854,#a8a8a2);--line:light-dark(#c2c2bd,#3d3d3a);--plane:light-dark(#d8d8d4,#2a2a28);--y:#ffe600;--bad:light-dark(#c2301a,#ff7d66)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:20px max(5vw,16px)}
+main{max-width:900px;margin:0 auto}
+h1{font-size:28px;margin:0 0 4px}
+p{color:var(--mute);margin:4px 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px;position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1.5px solid var(--ink)}
+input[type=search]{font:inherit;padding:8px 10px;border:1.5px solid var(--ink);border-radius:5px;background:var(--bg);color:var(--ink);min-width:200px}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--ink);border-radius:5px;background:var(--bg);color:var(--ink);min-height:40px;padding:4px 14px}
+button.go{background:var(--y);color:#111}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto 48px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+.row .t{font-size:18px}.row .d{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.row.un .t{color:var(--mute)}.row.flag{background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.row button{min-height:40px;padding:0}
+</style>
+</head>
+<body><main>
+<h1>Audio review</h1>
+<p>Recorded phrases, shortest first (short items are the least reliable). Play each one; use ⚑ to mark any that sounds wrong or cut off, then copy the flagged list. Phrases marked "no recording" could not be voiced reliably, so the trainers use the device voice for them.</p>
+<div class="bar">
+  <input type="search" id="q" placeholder="Filter text…" aria-label="Filter">
+  <label><input type="checkbox" id="un"> include phrases without a recording</label>
+  <span id="n" class="d"></span>
+  <button class="go" id="copy">Copy flagged (0)</button>
+</div>
+<div id="list"></div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let T={},U={},F=JSON.parse(localStorage.getItem("audio-review-flags")||"{}"),au=null;
+const get=u=>fetch(u).then(r=>r.ok?r.json():{}).catch(()=>({}));
+Promise.all([get("texts.json"),get("unvoiced.json")]).then(([t,u])=>{T=t;U=u;draw()});
+function draw(){
+  const f=document.getElementById("q").value.toLowerCase(),un=document.getElementById("un").checked;
+  const rows=Object.entries(T).map(([k,t])=>[k,t,true]);if(un)rows.push(...Object.entries(U).map(([k,t])=>[k,t,false]));
+  rows.sort((a,b)=>a[1].length-b[1].length||a[1].localeCompare(b[1]));
+  const shown=rows.filter(r=>!f||r[1].toLowerCase().includes(f)).slice(0,400);
+  document.getElementById("n").textContent=`${Object.keys(T).length} recorded, ${Object.keys(U).length} without a recording${rows.length>shown.length?` · showing ${shown.length}`:""}`;
+  document.getElementById("list").innerHTML=shown.map(([k,t,has])=>`<div class="row${has?"":" un"}${F[k]?" flag":""}" data-k="${k}">
+    ${has?`<button data-p="${k}" aria-label="Play">▶</button>`:`<span></span>`}<span class="t" lang="el">${esc(t)}</span><span class="d" id="d${k}">${has?"":"no recording"}</span>
+    <button data-f="${k}" aria-label="Flag" title="Flag as wrong">${F[k]?"⚑":"⚐"}</button></div>`).join("");
+  document.getElementById("copy").textContent=`Copy flagged (${Object.keys(F).length})`;
+}
+document.getElementById("list").addEventListener("click",e=>{
+  const p=e.target.closest("[data-p]"),f=e.target.closest("[data-f]");
+  if(p){if(au)au.pause();au=new Audio(p.dataset.p+".mp3");au.onloadedmetadata=()=>{const d=document.getElementById("d"+p.dataset.p);if(d)d.textContent=au.duration.toFixed(1)+" s"};au.play()}
+  if(f){const k=f.dataset.f;if(F[k])delete F[k];else F[k]=T[k]||U[k];localStorage.setItem("audio-review-flags",JSON.stringify(F));draw()}
+});
+document.getElementById("q").addEventListener("input",draw);document.getElementById("un").addEventListener("change",draw);
+document.getElementById("copy").addEventListener("click",()=>{const s=Object.values(F).join("\n");navigator.clipboard&&navigator.clipboard.writeText(s);alert(s||"Nothing flagged yet.")});
+</script>
+</main></body>
+</html>

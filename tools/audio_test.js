@@ -22,15 +22,21 @@ const ok = (c, m) => { if (!c) fail(m); };
 const script = new RegExp("[" + (C.speech.chars || "Ͱ-Ͽ") + "]");
 const latinWord = /[A-Za-z]{3,}/;
 
-function mk(hash, voices) {
-  const spoken = [], errs = [];
+const root = path.resolve(dir, "..", ".."), rel = path.relative(root, dir).split(path.sep).join("/");
+function mk(hash, voices, withAudio = false) {
+  const spoken = [], errs = [], audios = [];
   const dom = new JSDOM(html, {
-    runScripts: "dangerously", pretendToBeVisual: true, url: "http://localhost/index.html#" + hash,
+    runScripts: "dangerously", pretendToBeVisual: true, url: `http://localhost/${rel}/index.html#` + hash,
     beforeParse(w) {
       w.scrollTo = () => {};
+      w.Audio = function (src) { this.src = src; this.playbackRate = 1; this.playing = false; audios.push(this); };
+      w.Audio.prototype.play = function () { this.playing = true; return Promise.resolve(); };
+      w.Audio.prototype.pause = function () { this.playing = false; };
       w.fetch = async u => {
-        const p = path.join(dir, decodeURIComponent(new URL(u, "http://localhost/").pathname));
-        if (!p.startsWith(dir) || !fs.existsSync(p)) return { ok: false, status: 404 };
+        const pth = decodeURIComponent(new URL(u, `http://localhost/${rel}/index.html`).pathname);
+        if (!withAudio && pth.endsWith("/audio/index.json")) return { ok: false, status: 404 };
+        const p = path.join(root, pth);
+        if (!p.startsWith(root) || !fs.existsSync(p)) return { ok: false, status: 404 };
         const t = fs.readFileSync(p, "utf8");
         return { ok: true, status: 200, text: async () => t, json: async () => JSON.parse(t) };
       };
@@ -40,7 +46,7 @@ function mk(hash, voices) {
       w.addEventListener("error", e => errs.push(e.message));
     }
   });
-  return { dom, spoken, errs, $: s => dom.window.document.querySelector(s), $$: s => [...dom.window.document.querySelectorAll(s)] };
+  return { dom, spoken, errs, audios, $: s => dom.window.document.querySelector(s), $$: s => [...dom.window.document.querySelectorAll(s)] };
 }
 
 (async () => {
@@ -128,6 +134,39 @@ function mk(hash, voices) {
   await sleep(120); ok(t.spoken.length === 1, "speech after cancel was never started");
   sp.speaking = false; sx[1].click(); ok(t.spoken.length === 2 && cancelled === 1, "idle speech should start at once without cancel");
   console.log("busy/idle speech: ok");
+
+  // 7. Recorded audio (course.json speech.audio): a tap plays the phrase's file; the device voice covers the rest.
+  const aDir = C.speech.audio && path.resolve(dir, C.speech.audio);
+  if (aDir && fs.existsSync(path.join(aDir, "index.json"))) {
+    const keys = JSON.parse(fs.readFileSync(path.join(aDir, "index.json"), "utf8"));
+    ok(keys.length > 0 && keys.every(k => fs.existsSync(path.join(aDir, k + ".mp3"))), "index.json lists a missing mp3");
+    ok(keys.every(k => fs.statSync(path.join(aDir, k + ".mp3")).size > 500), "an mp3 is suspiciously small");
+    // 7a. no device voice at all: recorded audio alone switches audio on and plays
+    const a = mk("learn-" + L[0].id, [], true); await sleep(250);
+    ok(a.dom.window.document.body.classList.contains("can-say"), "recorded audio did not switch audio on without a device voice");
+    const sp = a.$$("#lessonBody .say"); let played = 0;
+    for (const x of sp.slice(0, 30)) { x.click(); const au = a.audios[a.audios.length - 1];
+      if (au && au.src.endsWith(".mp3") && au.playing) { played++; ok(!a.spoken.length, "recorded audio should not use the device voice"); } }
+    ok(played >= 20, `only ${played} of 30 taps played a recording`);
+    const k0 = a.audios.length; a.audios[k0 - 1].onended && a.audios[k0 - 1].onended();
+    // 7b. slow setting slows the recording, a new tap stops the previous one
+    const SPa = a.dom.window.TRAINER.SP, kk = new Set(keys), two = sp.filter(x => kk.has(SPa.key(SPa.clean(x.textContent)))).slice(0, 2);
+    ok(two.length === 2, "not enough phrases with recordings in the first lesson");
+    a.dom.window.TRAINER.st.slow = true; two[0].click(); two[1].click();
+    const [x1, x2] = a.audios.slice(-2); ok(x1.playing === false && x2.playing === true, "a new tap did not stop the previous recording");
+    ok(x2.playbackRate === 0.75, "slow setting ignored for recordings");
+    // 7c. phrase without a file + device voice -> falls back to the device voice
+    const b = mk("learn-" + L[0].id, voice, true); await sleep(250);
+    const sb = b.$$("#lessonBody .say")[0]; const real = sb.textContent;
+    sb.textContent = real + " ζζζζ"; sb.click();
+    ok(b.spoken.length === 1 && !b.audios.length, "a phrase without a file should use the device voice");
+    // 7d. a recording that fails to load -> device voice
+    const SPb = b.dom.window.TRAINER.SP, kset = new Set(keys);
+    const withFile = b.$$("#lessonBody .say").find(x => x !== sb && kset.has(SPb.key(SPb.clean(x.textContent))));
+    withFile.click(); const bad = b.audios[b.audios.length - 1]; ok(!!bad, "no recording played");
+    const before = b.spoken.length; bad.onerror(); ok(b.spoken.length === before + 1, "failed recording did not fall back to the device voice");
+    console.log(`recorded audio: ${keys.length} files, taps play them, fallback to the device voice works`);
+  } else console.log("no recorded audio folder: skipped");
 
   console.log(fails.length ? `${fails.length} problems.` : "All audio checks passed.");
   process.exit(fails.length ? 1 : 0);

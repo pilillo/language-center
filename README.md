@@ -37,11 +37,33 @@ rewording resets learners' progress on it. Fix options and explanations freely.
 
 ## Audio
 
-Courses with a `"speech"` setting in `course.json` (e.g. `{"lang": "el-GR", "label": "Greek", "chars": "\u0370-\u03FF\u1F00-\u1FFF"}`)
-get pronunciation through the device's built-in voice (Web Speech API): tap any Greek phrase in lessons
-and cheat sheets, use 🔊 Listen / L on questions, 🔊 Hear the answer after answering, and an optional
-listening mode that hides the question until you've heard it. Devices without a voice for the language
-simply don't show the audio controls. `tools/audio_test.js` checks all of this with a fake voice.
+Courses with a `"speech"` setting in `course.json` get pronunciation:
+
+```json
+"speech": {"lang": "el-GR", "label": "Greek", "chars": "\u0370-\u03FF\u1F00-\u1FFF", "audio": "../audio/"}
+```
+
+- Tap any Greek phrase in lessons, cheat sheets and explanations; 🔊 Listen / the L key on questions;
+  🔊 Hear the answer after answering; a listening mode that hides the question until you've heard it; a slow setting.
+- **Recorded audio** (`speech.audio`): one mp3 per phrase, shared by all levels of a language
+  (`greek/audio/`), generated offline with [Piper](https://github.com/rhasspy/piper) and the CC0-trained
+  `el_GR-rapunzelina-low` voice. It plays on every device, with no Greek voice needed.
+- **Not every phrase has a recording.** This small voice "babbles" on some very short input (single letters,
+  some one-word items), so each result is checked for a plausible length and rejected otherwise
+  (`greek/audio/unvoiced.json`, about 14%). Those phrases use the **device voice** (Web Speech API) instead.
+- **Nobody has listened to every file.** Open `greek/audio/review.html` (served with the site) to audition
+  phrases, shortest first, flag any that sound wrong, and copy the list.
+- Files are named by a hash of the exact phrase text, so editing a lesson or question means regenerating
+  (only new phrases are done):
+
+```bash
+python3 -m venv /tmp/tts && /tmp/tts/bin/pip install piper-tts lameenc
+# voice model + .json: https://huggingface.co/rhasspy/piper-voices (el/el_GR/rapunzelina/low); download can need resuming
+NODE_PATH=/tmp/t/node_modules /tmp/tts/bin/python tools/make_audio.py greek/a1 --voice el.onnx
+NODE_PATH=/tmp/t/node_modules node tools/audio_texts.js greek/a1 --check   # lists phrases never generated
+```
+
+`tools/audio_test.js` checks all of this with fake voices and a fake audio player; `check_all.sh` also fails if a phrase was never generated (changed text).
 
 ## Adding a level or a language
 
