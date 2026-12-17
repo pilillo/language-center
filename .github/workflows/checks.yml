@@ -23,4 +23,5 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: NODE_PATH=/tmp/t/node_modules tools/check_all.sh --fetch
       - name: Built pages are committed
-        run: git diff --exit-code -- '*/*/index.html' || (echo "index.html is out of date: run tools/check_all.sh and commit" && exit 1)
+        run: |
+          git diff --exit-code -- '*/*/index.html' || { echo "index.html is out of date - run tools/check_all.sh and commit"; exit 1; }
