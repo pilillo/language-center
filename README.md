@@ -48,13 +48,14 @@ Courses with a `"speech"` setting in `course.json` get pronunciation:
 - Speech comes from the **device's own Greek voice** (Web Speech API): Melina on Mac/iPhone, Google's Greek
   voice on Android and Chrome, Microsoft's on Edge/Windows. Without one, the audio controls are hidden and a
   note explains how to install a voice.
-- **Recorded audio is supported but off.** Adding `"audio": "../audio/"` makes the app play
-  `<folder>/<key>.mp3` for each phrase listed in `<folder>/index.json`, falling back to the device voice.
-  `tools/make_audio.py` generates such a folder with [Piper](https://github.com/rhasspy/piper); the only Greek
-  Piper voice (`el_GR-rapunzelina-low`) turned out to be **unintelligible** (a speech recognizer heard
-  «Καλή μέτα» for καλημέρα and «Θεία» for αύριο), so those recordings were removed. Before publishing any
-  recordings again, transcribe every file with a speech recognizer (e.g. Whisper) and keep only exact matches:
-  a check on length alone let these through.
+- **Recorded audio** (`"audio": "../audio/"`): one mp3 per phrase in `greek/audio/`, shared by all levels,
+  made with **Google Cloud Text-to-Speech** and listed in `greek/audio/index.json`. Taps play the recording;
+  anything without one falls back to the device voice. Files are named by a hash of the exact phrase text.
+- **After editing Greek text** in a lesson, sheet or question: `node tools/audio_texts.js greek/a1 --check` lists
+  phrases without a recording. To make them, regenerate `tools/cloud_tts/phrases.json` and follow
+  `tools/cloud_tts/README.md` (run in Cloud Shell; existing files are skipped, so only new phrases are sent).
+- An earlier offline attempt with Piper was dropped: its Greek voices are unintelligible (`tools/make_audio.py`
+  remains for other languages, but check any result with a speech recognizer before publishing).
 
 `tools/audio_test.js` checks the audio features with fake voices and a fake audio player (the recorded-audio
 part runs only when `speech.audio` is set); `audio_texts.js --check` lists phrases without a recording.
